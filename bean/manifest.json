@@ -6,21 +6,21 @@
       "subject": "spanish",
       "style": "reading",
       "file": "lessons/spanish-greetings-1.html",
-      "items": ["spanish:hola", "spanish:que-onda", "spanish:me-llamo", "spanish:y-tu"]
+      "items": ["spanish:hola", "spanish:que_onda", "spanish:me_llamo", "spanish:y_tu", "spanish:que_onda_check"]
     },
     {
       "title": "Theo's Challenge",
       "subject": "coding",
       "style": "hands-on",
       "file": "lessons/coding-sequencing-1.html",
-      "items": ["coding:sequencing-pb"]
+      "items": ["coding:sequence_intro", "coding:sequence_order"]
     },
     {
       "title": "The Silent Round",
       "subject": "asl",
       "style": "video-and-match",
       "file": "lessons/asl-alphabet-fingerspelling-1.html",
-      "items": ["asl:alphabet", "asl:greeting-hello", "asl:greeting-myname"]
+      "items": ["asl:alphabet_video", "asl:greetings_video", "asl:match_hello", "asl:match_myname"]
     }
   ]
 }

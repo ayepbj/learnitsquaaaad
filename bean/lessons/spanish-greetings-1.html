@@ -167,8 +167,12 @@
   <p style="font-size:15px; color:#6B6570;">Next lesson: asking someone's name back + saying where you're from.</p>
 </div>
 
-<script src="../../shared/progress.js"></script>
 <script>
+function progress(item, correct){
+  if (!window.LearnProgress) return;
+  if (correct === undefined) window.LearnProgress.markSeen('spanish', item);
+  else window.LearnProgress.recordAttempt('spanish', item, correct);
+}
 let step = 0;
 const total = 5;
 function render() {
@@ -183,22 +187,15 @@ function render() {
   }
 }
 function next(){
-  // Mark the phrase cards just read as seen before advancing.
-  if (step === 1) {
-    LearnProgress.markSeen('spanish', 'hola');
-    // que-onda is quizzed later, not marked seen here
-  }
-  if (step === 2) {
-    LearnProgress.markSeen('spanish', 'me-llamo');
-    LearnProgress.markSeen('spanish', 'y-tu');
-  }
   step = Math.min(step+1, total-1);
   render();
+  if (step===1){ progress('hola'); progress('que_onda'); }
+  if (step===2){ progress('me_llamo'); progress('y_tu'); }
 }
 function pick(el, correct){
   document.querySelectorAll('.tap-card').forEach(c=>c.onclick=null);
   const result = document.getElementById('result');
-  LearnProgress.recordAttempt('spanish', 'que-onda', correct);
+  progress('que_onda_check', correct);
   if (correct){
     el.classList.add('correct');
     result.textContent = "¡Correcto! Mira's officially fluent in casual.";

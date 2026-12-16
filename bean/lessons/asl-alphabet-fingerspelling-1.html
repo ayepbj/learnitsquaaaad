@@ -93,18 +93,20 @@
   <p style="font-size:15px; color:#6B6570;">Next lesson: asking someone's name back, signed.</p>
 </div>
 
-<script src="../../shared/progress.js"></script>
 <script>
+function progress(item, correct){
+  if (!window.LearnProgress) return;
+  if (correct === undefined) window.LearnProgress.markSeen('asl', item);
+  else window.LearnProgress.recordAttempt('asl', item, correct);
+}
 let step = 0;
 const total = 5;
-// pair ids map to items: 1 -> asl:greeting-hello, 2 -> asl:greeting-myname
 const pairs = [
   {id:1, text:"Wave, palm out, near shoulder"},
   {id:1, text:"= HELLO"},
   {id:2, text:"Point to self, then spell name"},
   {id:2, text:"= MY NAME IS ___"},
 ];
-const itemByPairId = {1: 'greeting-hello', 2: 'greeting-myname'};
 let selected = null;
 let solvedPairs = new Set();
 
@@ -120,11 +122,10 @@ function render(){
   }
 }
 function next(){
-  if (step === 1) {
-    LearnProgress.markSeen('asl', 'alphabet');
-  }
   step = Math.min(step+1, total-1);
   render();
+  if (step===1) progress('alphabet_video');
+  if (step===2) progress('greetings_video');
   if (step===3) setupMatch();
 }
 function setupMatch(){
@@ -154,15 +155,12 @@ function select(card, id){
     card.classList.add('correct');
     selected = null;
     solvedPairs.add(id);
-    LearnProgress.recordAttempt('asl', itemByPairId[id], true);
+    progress(id===1 ? 'match_hello' : 'match_myname', true);
     if (solvedPairs.size === pairs.length/2){
       document.getElementById('result').textContent = "All matched. Solid first round.";
       document.getElementById('doneBtn').style.display='inline-block';
     }
   } else {
-    // A miss touches both items involved in the guess.
-    LearnProgress.recordAttempt('asl', itemByPairId[selected.dataset.id], false);
-    LearnProgress.recordAttempt('asl', itemByPairId[card.dataset.id], false);
     card.classList.add('wrong');
     setTimeout(()=>{ card.classList.remove('wrong'); selected.classList.remove('selected'); selected=null; }, 600);
   }

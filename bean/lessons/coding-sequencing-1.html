@@ -78,8 +78,12 @@
   <p style="font-size:15px; color:#6B6570;">Next lesson: what happens when you need the computer to repeat a step (loops).</p>
 </div>
 
-<script src="../../shared/progress.js"></script>
 <script>
+function progress(item, correct){
+  if (!window.LearnProgress) return;
+  if (correct === undefined) window.LearnProgress.markSeen('coding', item);
+  else window.LearnProgress.recordAttempt('coding', item, correct);
+}
 let step = 0;
 const total = 4;
 const correctOrder = ["Get two slices of bread", "Open the peanut butter jar", "Spread peanut butter on one slice", "Put the slices together"];
@@ -100,6 +104,7 @@ function render(){
 function next(){
   step = Math.min(step+1, total-1);
   render();
+  if (step===1) progress('sequence_intro');
   if (step===2) setup();
 }
 function setup(){
@@ -137,7 +142,7 @@ function place(card, txt){
   if (placed.length === 4){
     const result = document.getElementById('result');
     const correct = JSON.stringify(placed) === JSON.stringify(correctOrder);
-    LearnProgress.recordAttempt('coding', 'sequencing-pb', correct);
+    progress('sequence_order', correct);
     if (correct){
       result.textContent = "Sequence correct. Sandwich achieved. Theo is quietly impressed.";
       document.getElementById('doneBtn').style.display='inline-block';
