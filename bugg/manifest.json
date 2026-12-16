@@ -21,6 +21,13 @@
       "style": "screen-page-gamified",
       "file": "lessons/asl.html",
       "level_key": "asl_level"
+    },
+    {
+      "title": "PC Build — Stage 1: Power Supply",
+      "subject": "pcbuild",
+      "style": "screen-page-gamified",
+      "file": "lessons/pcbuild.html",
+      "level_key": "pcbuild_level"
     }
   ]
 }

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PC Build — Stage 1: Power Supply</title>
+<style>
+  :root { --bg:#0c0f14; --card:#141922; --accent:#39ff8f; --accent2:#00c2d1; --text:#e9fff2; --muted:#7d8b8a; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background: radial-gradient(circle at 80% 0%, #10261c 0%, var(--bg) 60%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; display:flex; justify-content:center; padding:16px; }
+  .wrap { width:100%; max-width:480px; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+  .title { font-size:22px; font-weight:800; }
+  .badge { padding:6px 14px; border-radius:999px; font-weight:700; font-size:13px; background:var(--card); border:2px solid var(--accent); }
+  .screen { display:none; }
+  .screen.active { display:block; }
+  .card { background:var(--card); border-radius:20px; padding:22px; box-shadow:0 8px 30px rgba(0,0,0,0.5); }
+  h2 { margin-top:0; font-size:20px; }
+  p.sub { color:var(--muted); margin-top:-6px; font-size:14px; }
+  .backrow { margin-bottom:12px; }
+  .backbtn { background:none; border:none; color:var(--muted); font-size:13px; cursor:pointer; padding:0; }
+  .lessonlist { display:flex; flex-direction:column; gap:10px; margin-top:16px; }
+  .lessonbtn { text-align:left; background:#1c2430; border:2px solid transparent; border-radius:14px; padding:14px 16px; color:var(--text); cursor:pointer; }
+  .lessonbtn.locked { opacity:0.4; cursor:default; }
+  .lessonbtn .num { color:var(--accent2); font-weight:800; font-size:12px; }
+  .lessonbtn .name { font-weight:800; font-size:16px; margin-top:2px; }
+  .lessonbtn:active:not(.locked) { border-color:var(--accent); }
+  .progress-row { display:flex; gap:6px; margin:14px 0 20px; }
+  .pip { flex:1; height:8px; border-radius:999px; background:#233; }
+  .pip.done { background:var(--accent); }
+  .mission-tag { display:inline-block; background:#1c2430; color:var(--accent); font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+  .step-sub { color:var(--muted); font-size:13px; margin-bottom:4px; text-transform:uppercase; letter-spacing:0.5px; }
+  .content-box { background:#0c0f14; border:2px solid #233; border-radius:14px; padding:16px; margin:10px 0 18px; font-size:16px; line-height:1.55; }
+  .content-box .hl { color:var(--accent); font-weight:700; }
+  .content-box a { color:var(--accent2); }
+  .quizopts { display:flex; flex-direction:column; gap:10px; }
+  .quizopt { text-align:left; border:2px solid #233; background:#1c2430; border-radius:14px; padding:14px 16px; color:var(--text); font-weight:700; cursor:pointer; }
+  .quizopt.correct { border-color:var(--accent); background:#163322; }
+  .quizopt.wrong { border-color:#ff5c5c; background:#331616; }
+  .checklist { display:flex; flex-direction:column; gap:8px; }
+  .checkitem { display:flex; align-items:center; gap:10px; background:#1c2430; border-radius:12px; padding:12px 14px; cursor:pointer; }
+  .checkitem input { width:20px; height:20px; }
+  .checkitem.checked { opacity:0.6; text-decoration:line-through; }
+  .continuebtn { margin-top:18px; width:100%; background:var(--accent); border:none; border-radius:14px; padding:16px; font-weight:800; font-size:15px; color:#0c0f14; cursor:pointer; }
+  .continuebtn:disabled { opacity:0.35; }
+  .levelup { text-align:center; }
+  .levelup .big { font-size:54px; margin:6px 0; }
+  .levelup .rank { font-size:28px; font-weight:900; margin-bottom:4px; }
+  .levelup p { color:var(--muted); font-size:14px; }
+  .restartbtn { margin-top:16px; width:100%; background:var(--accent); border:none; border-radius:14px; padding:16px; font-weight:800; font-size:15px; color:#0c0f14; cursor:pointer; }
+  .pausecard { text-align:center; }
+  .pausecard .big { font-size:40px; }
+  .voltlab { text-align:center; padding:10px 0 4px; }
+  .ledsvg { margin:8px auto; display:block; }
+  .voltreadout { font-size:28px; font-weight:900; margin:6px 0; }
+  .voltslider { width:100%; margin:14px 0; accent-color:var(--accent); }
+  .matchwrap { display:flex; gap:16px; margin-top:8px; }
+  .matchcol { flex:1; display:flex; flex-direction:column; gap:10px; }
+  .matchcol .collabel { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:2px; }
+  .matchchip { border:2px solid #233; background:#1c2430; border-radius:12px; padding:12px 10px; color:var(--text); font-weight:700; font-size:13px; cursor:pointer; text-align:center; }
+  .matchchip.selected { border-color:var(--accent2); }
+  .matchchip.locked { border-color:var(--accent); background:#163322; opacity:0.6; cursor:default; }
+  .matchchip.wrongflash { border-color:#ff5c5c; background:#331616; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="title">🖥️ PC Build</div>
+    <div class="badge" id="levelBadge">Bronze</div>
+  </div>
+
+  <div class="screen active" id="screen-stages">
+    <div class="card">
+      <h2>Pick a stage</h2>
+      <p class="sub">Build the concepts first — real parts come later</p>
+      <div class="lessonlist" id="stageList"></div>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-run">
+    <div class="card">
+      <span class="mission-tag" id="missionTag">STAGE 1 · POWER SUPPLY</span>
+      <div class="progress-row" id="progressRow"></div>
+      <div class="step-sub" id="stepLabel">Hook</div>
+      <div id="stepBody"></div>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-levelup">
+    <div class="card levelup">
+      <div class="big" id="levelEmoji">🥉</div>
+      <div class="rank" id="levelRank">Bronze</div>
+      <p>Stage complete — recap time.</p>
+      <p id="recapText" class="sub"></p>
+      <button class="restartbtn" onclick="goStages()">Back to stages</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const LS_KEY = "pcbuild_level";
+const LEVELS = ["Bronze","Silver","Gold","Platinum"];
+const LEVEL_EMOJI = {Bronze:"🥉",Silver:"🥈",Gold:"🥇",Platinum:"💎"};
+
+const STAGES = [
+  {
+    title: "Power Supply",
+    sub: "Why the box has to be dangerous to be useful",
+    steps: [
+      { type:"hook", label:"Hook", html:
+        `Every part of this build eventually plugs into one box. Touch the wrong spot on a real one and it can hurt you.<br><br>
+         <span class="hl">Why does a computer need something dangerous just to turn on?</span>` },
+      { type:"voltlab", label:"Experiment", prompt:
+        `Drag the slider. Watch the LED. <span class="hl">Reveal:</span> different parts need different amounts of power — that's why a real PSU puts out more than one voltage (12V, 5V, 3.3V) instead of just one.` },
+      { type:"quiz", label:"Quiz Checkpoint", prompt:"In the experiment, what made the LED brighter?",
+        options:[ {text:"More voltage", correct:true}, {text:"A louder sound", correct:false}, {text:"A heavier battery", correct:false} ] },
+      { type:"quiz", label:"Quiz Checkpoint", prompt:"Why does a PSU have more than one voltage rail?",
+        options:[ {text:"Different parts need different power", correct:true}, {text:"It's cheaper to make that way", correct:false}, {text:"It's just tradition", correct:false} ] },
+      { type:"cablematch", label:"Build Step", prompt:
+        `Tap a cable, then tap where it plugs in.` }
+    ]
+  },
+  { title:"Motherboard", sub:"Coming soon", locked:true },
+  { title:"CPU", sub:"Coming soon", locked:true },
+  { title:"RAM", sub:"Coming soon", locked:true },
+  { title:"Storage", sub:"Coming soon", locked:true },
+  { title:"Cable Management", sub:"Coming soon", locked:true },
+  { title:"First Boot", sub:"Coming soon", locked:true },
+  { title:"OS Install", sub:"Coming soon", locked:true }
+];
+
+let state = { stageIdx:null, stepIdx:0, correctCount:0, quizTotal:0 };
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function loadLevel(){
+  let lv = localStorage.getItem(LS_KEY) || "Bronze";
+  document.getElementById('levelBadge').textContent = lv;
+  return lv;
+}
+loadLevel();
+
+function renderStageList(){
+  const list = document.getElementById('stageList');
+  list.innerHTML = "";
+  STAGES.forEach((stage, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'lessonbtn' + (stage.locked ? ' locked' : '');
+    if (!stage.locked) btn.onclick = () => openStage(i);
+    btn.innerHTML = `<div class="num">STAGE ${i+1}</div><div class="name">${stage.title} — ${stage.sub}</div>`;
+    list.appendChild(btn);
+  });
+}
+renderStageList();
+
+function goStages(){ show('screen-stages'); }
+
+function openStage(i){
+  state.stageIdx = i;
+  state.stepIdx = 0;
+  state.correctCount = 0;
+  state.quizTotal = STAGES[i].steps.filter(s => s.type === 'quiz').length;
+  document.getElementById('missionTag').textContent = `STAGE ${i+1} · ${STAGES[i].title.toUpperCase()}`;
+  renderProgress();
+  renderStep();
+  show('screen-run');
+}
+
+function renderProgress(){
+  const steps = STAGES[state.stageIdx].steps;
+  const row = document.getElementById('progressRow');
+  row.innerHTML = "";
+  steps.forEach((s, i) => {
+    const pip = document.createElement('div');
+    pip.className = 'pip' + (i < state.stepIdx ? ' done' : '');
+    row.appendChild(pip);
+  });
+}
+
+function renderStep(){
+  const step = STAGES[state.stageIdx].steps[state.stepIdx];
+  document.getElementById('stepLabel').textContent = step.label;
+  const body = document.getElementById('stepBody');
+
+  if (step.type === 'hook' || step.type === 'experiment' || step.type === 'build'){
+    body.innerHTML = `<div class="content-box">${step.html}</div>
+      <button class="continuebtn" onclick="advance()">Continue</button>`;
+  } else if (step.type === 'quiz'){
+    let optsHtml = step.options.map((o,oi) =>
+      `<button class="quizopt" data-oi="${oi}" onclick="answerQuiz(${oi})">${o.text}</button>`
+    ).join("");
+    body.innerHTML = `<div class="content-box">${step.prompt}</div>
+      <div class="quizopts">${optsHtml}</div>`;
+  } else if (step.type === 'voltlab'){
+    body.innerHTML = `<div class="content-box voltlab">
+        <svg class="ledsvg" width="100" height="100" viewBox="0 0 100 100">
+          <circle id="ledGlow" cx="50" cy="50" r="46" fill="#39ff8f" opacity="0.05"/>
+          <circle cx="50" cy="50" r="28" fill="#1c2430" stroke="#39ff8f" stroke-width="3"/>
+          <circle id="ledCore" cx="50" cy="50" r="18" fill="#39ff8f" opacity="0.15"/>
+        </svg>
+        <div class="voltreadout"><span id="voltNum">1</span>V</div>
+        <input type="range" class="voltslider" min="1" max="12" value="1" step="1" oninput="updateVolt(this.value)">
+      </div>
+      <div class="content-box">${step.prompt}</div>
+      <button class="continuebtn" onclick="advance()">Continue</button>`;
+    updateVolt(1);
+  } else if (step.type === 'cablematch'){
+    renderCableMatch(step.prompt);
+  }
+}
+
+const CABLES = [
+  { id:'c24', label:'24-pin' },
+  { id:'ccpu', label:'CPU power' },
+  { id:'csata', label:'SATA' }
+];
+const SLOTS = [
+  { id:'s24', label:'Motherboard slot', match:'c24' },
+  { id:'ssata', label:'Drive bay', match:'csata' },
+  { id:'scpu', label:'Top-left socket', match:'ccpu' }
+];
+let matchState = { picked:null, locked:[] };
+
+function updateVolt(v){
+  document.getElementById('voltNum').textContent = v;
+  const pct = (v - 1) / 11;
+  document.getElementById('ledCore').setAttribute('opacity', 0.15 + pct * 0.85);
+  document.getElementById('ledGlow').setAttribute('opacity', 0.05 + pct * 0.35);
+}
+
+function renderCableMatch(prompt){
+  matchState = { picked:null, locked:[] };
+  const body = document.getElementById('stepBody');
+  body.innerHTML = `<div class="content-box">${prompt}</div>
+    <div class="matchwrap">
+      <div class="matchcol">
+        <div class="collabel">Cables</div>
+        <div id="cableCol"></div>
+      </div>
+      <div class="matchcol">
+        <div class="collabel">Plug-ins</div>
+        <div id="slotCol"></div>
+      </div>
+    </div>
+    <button class="continuebtn" id="matchContinue" onclick="advance()" disabled>Continue</button>`;
+  drawMatchCols();
+}
+function drawMatchCols(){
+  const cableCol = document.getElementById('cableCol');
+  const slotCol = document.getElementById('slotCol');
+  cableCol.innerHTML = "";
+  slotCol.innerHTML = "";
+  CABLES.forEach(c => {
+    const locked = matchState.locked.includes(c.id);
+    const div = document.createElement('div');
+    div.className = 'matchchip' + (locked ? ' locked' : (matchState.picked === c.id ? ' selected' : ''));
+    div.textContent = c.label;
+    if (!locked) div.onclick = () => pickCable(c.id);
+    cableCol.appendChild(div);
+  });
+  SLOTS.forEach(s => {
+    const locked = matchState.locked.includes(s.match);
+    const div = document.createElement('div');
+    div.className = 'matchchip' + (locked ? ' locked' : '');
+    div.textContent = s.label;
+    if (!locked) div.onclick = () => pickSlot(s);
+    slotCol.appendChild(div);
+  });
+}
+function pickCable(id){
+  matchState.picked = id;
+  drawMatchCols();
+}
+function pickSlot(slot){
+  if (!matchState.picked) return;
+  if (matchState.picked === slot.match){
+    matchState.locked.push(slot.match);
+    matchState.picked = null;
+    drawMatchCols();
+    if (matchState.locked.length === CABLES.length){
+      document.getElementById('matchContinue').disabled = false;
+    }
+  } else {
+    matchState.picked = null;
+    drawMatchCols();
+  }
+}
+
+function checkToggle(input){
+  input.closest('.checkitem').classList.toggle('checked', input.checked);
+}
+
+function answerQuiz(oi){
+  const step = STAGES[state.stageIdx].steps[state.stepIdx];
+  const buttons = document.querySelectorAll('.quizopt');
+  buttons.forEach(b => b.onclick = null);
+  step.options.forEach((o, i) => {
+    if (o.correct) buttons[i].classList.add('correct');
+    else if (i === oi) buttons[i].classList.add('wrong');
+  });
+  if (step.options[oi].correct) state.correctCount++;
+  setTimeout(advance, 900);
+}
+
+function advance(){
+  state.stepIdx++;
+  const steps = STAGES[state.stageIdx].steps;
+  if (state.stepIdx >= steps.length){ finishStage(); return; }
+  renderProgress();
+  renderStep();
+}
+
+function finishStage(){
+  const pct = state.quizTotal ? state.correctCount / state.quizTotal : 1;
+  let cur = loadLevel();
+  let idx = LEVELS.indexOf(cur);
+  if (pct >= 0.8 && idx < LEVELS.length - 1){
+    idx++;
+    localStorage.setItem(LS_KEY, LEVELS[idx]);
+  }
+  const newLevel = LEVELS[idx];
+  document.getElementById('levelBadge').textContent = newLevel;
+  document.getElementById('levelEmoji').textContent = LEVEL_EMOJI[newLevel];
+  document.getElementById('levelRank').textContent = newLevel;
+  document.getElementById('recapText').textContent =
+    `${STAGES[state.stageIdx].title}: ${state.correctCount}/${state.quizTotal} quiz checks correct.`;
+  show('screen-levelup');
+}
+</script>
+</body>
+</html>
