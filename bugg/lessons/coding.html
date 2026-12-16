@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coding — Logic Runs</title>
+<style>
+  :root {
+    --bg: #0c0f14;
+    --card: #141922;
+    --accent: #39ff8f;
+    --accent2: #00c2d1;
+    --text: #e9fff2;
+    --muted: #7d8b8a;
+    --bronze: #cd7f32;
+    --silver: #c0c0c0;
+    --gold: #ffd700;
+    --platinum: #a8e6e6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 80% 0%, #10261c 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+  }
+  .wrap { width: 100%; max-width: 480px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  .title { font-size: 22px; font-weight: 800; }
+  .badge { padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; background: var(--card); border: 2px solid var(--accent); }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  .card { background: var(--card); border-radius: 20px; padding: 22px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+  h2 { margin-top: 0; font-size: 20px; }
+  p.sub { color: var(--muted); margin-top: -6px; font-size: 14px; }
+  .lenbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .lenbtn { background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; border-radius: 16px; padding: 20px 10px; color: #0c0f14; font-weight: 800; font-size: 17px; cursor: pointer; text-align: center; }
+  .lenbtn small { display: block; font-weight: 600; font-size: 12px; margin-top: 4px; opacity: 0.75; }
+  .lenbtn:active { transform: scale(0.97); }
+  .progress-row { display: flex; gap: 6px; margin: 14px 0 20px; }
+  .pip { flex: 1; height: 8px; border-radius: 999px; background: #233; }
+  .pip.done { background: var(--accent); }
+  .mission-tag { display: inline-block; background: #1c2430; color: var(--accent); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+  .rule-box {
+    background: #0c0f14;
+    border: 2px solid #233;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 10px 0 18px;
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .rule-box .kw { color: var(--accent); font-weight: 800; }
+  .rule-box .kw2 { color: var(--accent2); font-weight: 800; }
+  .obstacle-sub { color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+  .tapbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tapbtn { border: none; border-radius: 14px; padding: 18px 8px; font-weight: 800; font-size: 15px; cursor: pointer; }
+  .tapbtn.good { background: var(--accent); color: #0c0f14; }
+  .tapbtn.again { background: #1c2430; color: var(--text); }
+  .stopbar { margin-top: 20px; text-align: center; }
+  .stopbtn { background: none; border: none; color: var(--muted); font-size: 13px; text-decoration: underline; cursor: pointer; }
+  .levelup { text-align: center; }
+  .levelup .big { font-size: 54px; margin: 6px 0; }
+  .levelup .rank { font-size: 28px; font-weight: 900; margin-bottom: 4px; }
+  .levelup p { color: var(--muted); font-size: 14px; }
+  .restartbtn { margin-top: 16px; width: 100%; background: var(--accent); border: none; border-radius: 14px; padding: 16px; font-weight: 800; font-size: 15px; color: #0c0f14; cursor: pointer; }
+  .pausecard { text-align: center; }
+  .pausecard .big { font-size: 40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="title">🎮 Coding</div>
+    <div class="badge" id="levelBadge">Bronze</div>
+  </div>
+
+  <div class="screen active" id="screen-pick">
+    <div class="card">
+      <h2>Pick your run</h2>
+      <p class="sub">Logic through Geometry Dash + Fortnite moves</p>
+      <div class="lenbtns">
+        <button class="lenbtn" onclick="startRun('quickpatch')">⚡ Quick Patch<small>2 min</small></button>
+        <button class="lenbtn" onclick="startRun('ifjump')">🧱 If This, Jump<small>5 min</small></button>
+        <button class="lenbtn" onclick="startRun('boss')">👾 Boss Level<small>10 min</small></button>
+        <button class="lenbtn" onclick="startRun('speedloop')">🏆 Speed + Loop<small>15 min</small></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-run">
+    <div class="card">
+      <span class="mission-tag" id="missionTag">MISSION</span>
+      <div class="progress-row" id="progressRow"></div>
+      <div class="obstacle-sub" id="obstacleLabel">Obstacle 1</div>
+      <div class="rule-box" id="ruleBox">—</div>
+      <div class="tapbtns">
+        <button class="tapbtn good" onclick="tapGood()">✅ Ran it clean</button>
+        <button class="tapbtn again" onclick="tapAgain()">🔁 Run it back</button>
+      </div>
+      <div class="stopbar"><button class="stopbtn" onclick="pauseRun()">pause run</button></div>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-pause">
+    <div class="card pausecard">
+      <div class="big">⏸️</div>
+      <h2>Paused mid-run</h2>
+      <p class="sub">Nice work — nothing lost. Pick up anytime.</p>
+      <button class="restartbtn" onclick="goHome()">Back to runs</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-levelup">
+    <div class="card levelup">
+      <div class="big" id="levelEmoji">🥉</div>
+      <div class="rank" id="levelRank">Bronze</div>
+      <p>Run complete — recap time.</p>
+      <p id="recapText" class="sub"></p>
+      <button class="restartbtn" onclick="goHome()">Run it back</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const LS_KEY = "coding_level";
+const LEVELS = ["Bronze","Silver","Gold","Platinum"];
+const LEVEL_EMOJI = {Bronze:"🥉",Silver:"🥈",Gold:"🥇",Platinum:"💎"};
+
+function rule(ifPart, thenPart, elsePart){
+  let html = `<span class="kw">IF</span> ${ifPart} <span class="kw">THEN</span> ${thenPart}`;
+  if (elsePart) html += `<br><span class="kw2">ELSE</span> ${elsePart}`;
+  return html;
+}
+
+const BLOCK_A = [
+  {label:"Obstacle 1", rule: rule("spike ahead", "jump")},
+  {label:"Obstacle 2", rule: rule("gap ahead", "double-jump")},
+  {label:"Obstacle 3", rule: rule("wall ahead", "duck")}
+];
+const BLOCK_B = [
+  {label:"Obstacle 4 (branch)", rule: rule("spike ahead", "jump", "slide under instead")}
+];
+const BLOCK_C = [
+  {label:"Loot Loop — card 1", rule: rule("chest nearby", "open it, <span class=\"kw2\">LOOP</span>: check 3 total", "rotate to next zone")},
+  {label:"Loot Loop — card 2", rule: rule("3 chests checked", "rotate", "")}
+];
+
+const RUNS = {
+  quickpatch: {label:"Quick Patch", blocks:[[BLOCK_A[0]]]},
+  ifjump: {label:"If This, Then Jump", blocks:[BLOCK_A]},
+  boss: {label:"Boss Level", blocks:[BLOCK_A, BLOCK_B]},
+  speedloop: {label:"Speed + Loop", blocks:[BLOCK_A, BLOCK_B, BLOCK_C]}
+};
+
+let state = { runKey:null, itemIdx:0, flatItems:[], gotCount:0 };
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function loadLevel(){
+  let lv = localStorage.getItem(LS_KEY) || "Bronze";
+  document.getElementById('levelBadge').textContent = lv;
+  return lv;
+}
+loadLevel();
+
+function startRun(key){
+  const run = RUNS[key];
+  state.runKey = key;
+  state.flatItems = run.blocks.flat();
+  state.itemIdx = 0;
+  state.gotCount = 0;
+  document.getElementById('missionTag').textContent = run.label.toUpperCase();
+  renderProgress();
+  renderItem();
+  show('screen-run');
+}
+function renderProgress(){
+  const row = document.getElementById('progressRow');
+  row.innerHTML = "";
+  state.flatItems.forEach((_, i) => {
+    const pip = document.createElement('div');
+    pip.className = 'pip' + (i < state.itemIdx ? ' done' : '');
+    row.appendChild(pip);
+  });
+}
+function renderItem(){
+  const item = state.flatItems[state.itemIdx];
+  document.getElementById('obstacleLabel').textContent = item.label;
+  document.getElementById('ruleBox').innerHTML = item.rule;
+}
+function tapGood(){ state.gotCount++; advance(); }
+function tapAgain(){ advance(); }
+function advance(){
+  state.itemIdx++;
+  if (state.itemIdx >= state.flatItems.length){ finishRun(); return; }
+  renderProgress();
+  renderItem();
+}
+function finishRun(){
+  const pct = state.gotCount / state.flatItems.length;
+  let cur = loadLevel();
+  let idx = LEVELS.indexOf(cur);
+  if (pct >= 0.8 && idx < LEVELS.length - 1){
+    idx++;
+    localStorage.setItem(LS_KEY, LEVELS[idx]);
+  }
+  const newLevel = LEVELS[idx];
+  document.getElementById('levelBadge').textContent = newLevel;
+  document.getElementById('levelEmoji').textContent = LEVEL_EMOJI[newLevel];
+  document.getElementById('levelRank').textContent = newLevel;
+  document.getElementById('recapText').textContent =
+    `${RUNS[state.runKey].label}: ${state.gotCount}/${state.flatItems.length} ran clean.`;
+  show('screen-levelup');
+}
+function pauseRun(){ show('screen-pause'); }
+function goHome(){ show('screen-pick'); }
+</script>
+</body>
+</html>

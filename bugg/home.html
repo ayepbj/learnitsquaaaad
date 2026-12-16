@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Runs</title>
+<style>
+  :root {
+    --bg: #0e1013;
+    --card: #1a1d24;
+    --accent: #ff6b35;
+    --text: #f4f1ea;
+    --muted: #9a9ba3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+  }
+  .wrap { width: 100%; max-width: 480px; }
+  h1 { font-size: 24px; font-weight: 800; margin-bottom: 18px; }
+  .tile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card);
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .tile-title { font-size: 18px; font-weight: 700; }
+  .tile-badge {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 13px;
+    background: #24262f;
+    border: 2px solid var(--accent);
+  }
+  #copyBtn {
+    background: var(--accent);
+    color: #0e1013;
+    border: none;
+    border-radius: 999px;
+    padding: 14px 26px;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  #copyNote { font-size: 14px; color: var(--muted); margin-top: 10px; min-height: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Your Runs</h1>
+  <div id="tiles"></div>
+  <button id="copyBtn">Copy my progress</button>
+  <div id="copyNote"></div>
+</div>
+
+<script>
+async function loadManifest() {
+  const res = await fetch('manifest.json');
+  return res.json();
+}
+
+function levelFor(key) {
+  try {
+    return localStorage.getItem(key) || 'Bronze';
+  } catch (e) {
+    return 'Bronze';
+  }
+}
+
+async function init() {
+  const manifest = await loadManifest();
+  const tiles = document.getElementById('tiles');
+  tiles.innerHTML = '';
+  manifest.pages.forEach((page) => {
+    const level = levelFor(page.level_key);
+    const tile = document.createElement('a');
+    tile.href = page.file;
+    tile.className = 'tile';
+    tile.innerHTML = `
+      <div class="tile-title">${page.title}</div>
+      <div class="tile-badge">${level}</div>
+    `;
+    tiles.appendChild(tile);
+  });
+}
+
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const manifest = await loadManifest();
+  let text = manifest.pages
+    .map((page) => `${page.subject[0].toUpperCase() + page.subject.slice(1)}: ${levelFor(page.level_key)}`)
+    .join('\n');
+  const note = document.getElementById('copyNote');
+  try {
+    await navigator.clipboard.writeText(text);
+    note.textContent = 'Copied.';
+  } catch (e) {
+    note.textContent = text;
+  }
+});
+
+init();
+</script>
+</body>
+</html>

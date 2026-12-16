@@ -1,0 +1,26 @@
+{
+  "learner": "bugg",
+  "pages": [
+    {
+      "title": "Spanish — Run It Back",
+      "subject": "spanish",
+      "style": "screen-page-gamified",
+      "file": "lessons/spanish.html",
+      "level_key": "spanish_level"
+    },
+    {
+      "title": "Coding — Logic Runs",
+      "subject": "coding",
+      "style": "screen-page-gamified",
+      "file": "lessons/coding.html",
+      "level_key": "coding_level"
+    },
+    {
+      "title": "ASL — Sign Runs",
+      "subject": "asl",
+      "style": "screen-page-gamified",
+      "file": "lessons/asl.html",
+      "level_key": "asl_level"
+    }
+  ]
+}
