@@ -5,71 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ASL — Sign Runs</title>
 <style>
-  :root {
-    --bg: #110f1a;
-    --card: #1b1829;
-    --accent: #a07bff;
-    --accent2: #5ad1e6;
-    --text: #f1edff;
-    --muted: #938ea8;
-  }
+  :root { --bg:#110f1a; --card:#1b1829; --accent:#a07bff; --accent2:#5ad1e6; --text:#f1edff; --muted:#938ea8; }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background: radial-gradient(circle at 15% 85%, #231b3b 0%, var(--bg) 60%);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    display: flex;
-    justify-content: center;
-    padding: 16px;
-  }
-  .wrap { width: 100%; max-width: 480px; }
-  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-  .title { font-size: 22px; font-weight: 800; }
-  .badge { padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; background: var(--card); border: 2px solid var(--accent); }
-  .screen { display: none; }
-  .screen.active { display: block; }
-  .card { background: var(--card); border-radius: 20px; padding: 22px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
-  h2 { margin-top: 0; font-size: 20px; }
-  p.sub { color: var(--muted); margin-top: -6px; font-size: 14px; }
-  .lenbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
-  .lenbtn { background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; border-radius: 16px; padding: 20px 10px; color: #110f1a; font-weight: 800; font-size: 17px; cursor: pointer; text-align: center; }
-  .lenbtn small { display: block; font-weight: 600; font-size: 12px; margin-top: 4px; opacity: 0.75; }
-  .lenbtn:active { transform: scale(0.97); }
-  .progress-row { display: flex; gap: 6px; margin: 14px 0 20px; }
-  .pip { flex: 1; height: 8px; border-radius: 999px; background: #2b2640; }
-  .pip.done { background: var(--accent); }
-  .mission-tag { display: inline-block; background: #241f3a; color: var(--accent2); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
-  .sign-word { font-size: 32px; font-weight: 800; margin: 10px 0 14px; }
-  .watchbtn {
-    display: block;
-    width: 100%;
-    text-align: center;
-    text-decoration: none;
-    background: #241f3a;
-    border: 2px solid var(--accent2);
-    color: var(--accent2);
-    font-weight: 700;
-    border-radius: 14px;
-    padding: 14px;
-    margin-bottom: 16px;
-    box-sizing: border-box;
-  }
-  .tapbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .tapbtn { border: none; border-radius: 14px; padding: 18px 8px; font-weight: 800; font-size: 15px; cursor: pointer; }
-  .tapbtn.good { background: var(--accent); color: #110f1a; }
-  .tapbtn.again { background: #241f3a; color: var(--text); }
-  .stopbar { margin-top: 20px; text-align: center; }
-  .stopbtn { background: none; border: none; color: var(--muted); font-size: 13px; text-decoration: underline; cursor: pointer; }
-  .levelup { text-align: center; }
-  .levelup .big { font-size: 54px; margin: 6px 0; }
-  .levelup .rank { font-size: 28px; font-weight: 900; margin-bottom: 4px; }
-  .levelup p { color: var(--muted); font-size: 14px; }
-  .restartbtn { margin-top: 16px; width: 100%; background: var(--accent); border: none; border-radius: 14px; padding: 16px; font-weight: 800; font-size: 15px; color: #110f1a; cursor: pointer; }
-  .pausecard { text-align: center; }
-  .pausecard .big { font-size: 40px; }
-  .srcnote { font-size: 11px; color: var(--muted); text-align: center; margin-top: 10px; }
+  body { margin:0; min-height:100vh; background: radial-gradient(circle at 15% 85%, #231b3b 0%, var(--bg) 60%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; display:flex; justify-content:center; padding:16px; }
+  .wrap { width:100%; max-width:480px; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+  .title { font-size:22px; font-weight:800; }
+  .badge { padding:6px 14px; border-radius:999px; font-weight:700; font-size:13px; background:var(--card); border:2px solid var(--accent); }
+  .screen { display:none; }
+  .screen.active { display:block; }
+  .card { background:var(--card); border-radius:20px; padding:22px; box-shadow:0 8px 30px rgba(0,0,0,0.5); }
+  h2 { margin-top:0; font-size:20px; }
+  p.sub { color:var(--muted); margin-top:-6px; font-size:14px; }
+  .backrow { margin-bottom:12px; }
+  .backbtn { background:none; border:none; color:var(--muted); font-size:13px; cursor:pointer; padding:0; }
+  .lessonlist { display:flex; flex-direction:column; gap:10px; margin-top:16px; }
+  .lessonbtn { text-align:left; background:#241f3a; border:2px solid transparent; border-radius:14px; padding:14px 16px; color:var(--text); cursor:pointer; }
+  .lessonbtn .num { color:var(--accent2); font-weight:800; font-size:12px; }
+  .lessonbtn .name { font-weight:800; font-size:16px; margin-top:2px; }
+  .lessonbtn:active { border-color:var(--accent); }
+  .lenbtns { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
+  .lenbtn { background:linear-gradient(135deg,var(--accent),var(--accent2)); border:none; border-radius:16px; padding:20px 10px; color:#110f1a; font-weight:800; font-size:17px; cursor:pointer; text-align:center; }
+  .lenbtn small { display:block; font-weight:600; font-size:12px; margin-top:4px; opacity:0.75; }
+  .lenbtn:active { transform:scale(0.97); }
+  .progress-row { display:flex; gap:6px; margin:14px 0 20px; }
+  .pip { flex:1; height:8px; border-radius:999px; background:#2b2640; }
+  .pip.done { background:var(--accent); }
+  .pip.review { background:var(--accent2); }
+  .mission-tag { display:inline-block; background:#241f3a; color:var(--accent2); font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+  .sign-word { font-size:32px; font-weight:800; margin:10px 0 4px; }
+  .tagline { font-size:12px; color:var(--muted); margin-bottom:10px; text-transform:uppercase; letter-spacing:0.5px; }
+  .watchbtn { display:block; width:100%; text-align:center; text-decoration:none; background:#241f3a; border:2px solid var(--accent2); color:var(--accent2); font-weight:700; border-radius:14px; padding:14px; margin-bottom:16px; box-sizing:border-box; }
+  .tapbtns { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .tapbtn { border:none; border-radius:14px; padding:18px 8px; font-weight:800; font-size:15px; cursor:pointer; }
+  .tapbtn.good { background:var(--accent); color:#110f1a; }
+  .tapbtn.again { background:#241f3a; color:var(--text); }
+  .stopbar { margin-top:20px; text-align:center; }
+  .stopbtn { background:none; border:none; color:var(--muted); font-size:13px; text-decoration:underline; cursor:pointer; }
+  .levelup { text-align:center; }
+  .levelup .big { font-size:54px; margin:6px 0; }
+  .levelup .rank { font-size:28px; font-weight:900; margin-bottom:4px; }
+  .levelup p { color:var(--muted); font-size:14px; }
+  .restartbtn { margin-top:16px; width:100%; background:var(--accent); border:none; border-radius:14px; padding:16px; font-weight:800; font-size:15px; color:#110f1a; cursor:pointer; }
+  .pausecard { text-align:center; }
+  .pausecard .big { font-size:40px; }
+  .srcnote { font-size:11px; color:var(--muted); text-align:center; margin-top:10px; }
 </style>
 </head>
 <body>
@@ -79,17 +59,26 @@
     <div class="badge" id="levelBadge">Bronze</div>
   </div>
 
-  <div class="screen active" id="screen-pick">
+  <div class="screen active" id="screen-lessons">
     <div class="card">
-      <h2>Pick your run</h2>
+      <h2>Pick a lesson</h2>
       <p class="sub">Mirror-match + charades, video-based signs</p>
-      <div class="lenbtns">
-        <button class="lenbtn" onclick="startRun('flashcards')">⚡ Flash Cards<small>2 min</small></button>
-        <button class="lenbtn" onclick="startRun('first10')">🤟 First 10 Signs<small>5 min</small></button>
-        <button class="lenbtn" onclick="startRun('doubledeck')">🎭 Double Deck<small>10 min</small></button>
-        <button class="lenbtn" onclick="startRun('marathon')">🏆 Marathon Round<small>15 min</small></button>
-      </div>
+      <div class="lessonlist" id="lessonList"></div>
       <p class="srcnote">Signs sourced from lifeprint.com (ASL University)</p>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-pick">
+    <div class="card">
+      <div class="backrow"><button class="backbtn" onclick="goLessons()">&larr; lessons</button></div>
+      <h2 id="pickTitle">Pick your run</h2>
+      <p class="sub" id="pickSub"></p>
+      <div class="lenbtns">
+        <button class="lenbtn" onclick="startRun('speed')">⚡ Flash Cards<small>2 min</small></button>
+        <button class="lenbtn" onclick="startRun('5')">🤟 Main Run<small>5 min</small></button>
+        <button class="lenbtn" onclick="startRun('10')">🎭 Double Deck<small>10 min</small></button>
+        <button class="lenbtn" onclick="startRun('15')">🏆 Marathon<small>15 min</small></button>
+      </div>
     </div>
   </div>
 
@@ -97,6 +86,7 @@
     <div class="card">
       <span class="mission-tag" id="missionTag">MISSION</span>
       <div class="progress-row" id="progressRow"></div>
+      <div class="tagline" id="itemTag"></div>
       <div class="sign-word" id="signWord">—</div>
       <a class="watchbtn" id="watchLink" href="https://www.lifeprint.com/" target="_blank" rel="noopener">▶ Watch the sign on Lifeprint</a>
       <div class="tapbtns">
@@ -112,7 +102,7 @@
       <div class="big">⏸️</div>
       <h2>Paused mid-run</h2>
       <p class="sub">Nice work — nothing lost. Pick up anytime.</p>
-      <button class="restartbtn" onclick="goHome()">Back to runs</button>
+      <button class="restartbtn" onclick="goLessons()">Back to lessons</button>
     </div>
   </div>
 
@@ -122,7 +112,7 @@
       <div class="rank" id="levelRank">Bronze</div>
       <p>Run complete — recap time.</p>
       <p id="recapText" class="sub"></p>
-      <button class="restartbtn" onclick="goHome()">Run it back</button>
+      <button class="restartbtn" onclick="goLessons()">Run it back</button>
     </div>
   </div>
 </div>
@@ -132,37 +122,31 @@ const LS_KEY = "asl_level";
 const LEVELS = ["Bronze","Silver","Gold","Platinum"];
 const LEVEL_EMOJI = {Bronze:"🥉",Silver:"🥈",Gold:"🥇",Platinum:"💎"};
 
-// Lifeprint search URL per word — tap opens the word's Lifeprint page
 function lp(word){ return "https://www.lifeprint.com/cgi-bin/aslsearch.cgi?Word=" + encodeURIComponent(word); }
+function sign(word){ return {word, link: lp(word)}; }
 
-const BLOCK_A = [
-  {word:"hi", link: lp("hello")},
-  {word:"my name is", link: lp("name")},
-  {word:"yes", link: lp("yes")},
-  {word:"no", link: lp("no")},
-  {word:"thank you", link: lp("thank you")},
-  {word:"help", link: lp("help")},
-  {word:"play", link: lp("play")},
-  {word:"friend", link: lp("friend")},
-  {word:"cool", link: lp("cool")},
-  {word:"more", link: lp("more")}
+const LESSONS = [
+  { title:"First 10 Signs", sub:"The core set", items:[
+      sign("hi"), sign("my name is"), sign("yes"), sign("no"), sign("thank you"),
+      sign("help"), sign("play"), sign("friend"), sign("cool"), sign("more")
+  ]},
+  { title:"Charades Battle", sub:"Feelings", items:[
+      sign("happy"), sign("sad"), sign("sorry"), sign("excited"), sign("tired")
+  ]},
+  { title:"Classroom Crew", sub:"School signs", items:[
+      sign("teacher"), sign("friend"), sign("read"), sign("write"), sign("question")
+  ]},
+  { title:"Game On", sub:"Play-related", items:[
+      sign("want"), sign("again"), sign("win"), sign("stop"), sign("fast")
+  ]},
+  { title:"Marathon Mix", sub:"Review + bonus colors", noExtraReview:true, items:[
+      sign("hi"), sign("thank you"), sign("happy"), sign("sorry"),
+      sign("teacher"), sign("read"), sign("want"), sign("win"),
+      sign("red"), sign("blue"), sign("green")
+  ]}
 ];
-const BLOCK_C = [
-  {word:"happy", link: lp("happy")},
-  {word:"sorry", link: lp("sorry")},
-  {word:"stop", link: lp("stop")},
-  {word:"good", link: lp("good")},
-  {word:"bad", link: lp("bad")}
-];
 
-const RUNS = {
-  flashcards: {label:"Flash Cards", blocks:[BLOCK_A.slice(0,3)]},
-  first10: {label:"First 10 Signs", blocks:[BLOCK_A]},
-  doubledeck: {label:"Double Deck", blocks:[BLOCK_A, BLOCK_A]},
-  marathon: {label:"Marathon Round", blocks:[BLOCK_A, BLOCK_A, BLOCK_C]}
-};
-
-let state = { runKey:null, itemIdx:0, flatItems:[], gotCount:0 };
+let state = { lessonIdx:null, tier:null, flatItems:[], itemIdx:0, gotCount:0 };
 
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
@@ -175,13 +159,50 @@ function loadLevel(){
 }
 loadLevel();
 
-function startRun(key){
-  const run = RUNS[key];
-  state.runKey = key;
-  state.flatItems = run.blocks.flat();
+function renderLessonList(){
+  const list = document.getElementById('lessonList');
+  list.innerHTML = "";
+  LESSONS.forEach((lesson, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'lessonbtn';
+    btn.onclick = () => openLesson(i);
+    btn.innerHTML = `<div class="num">LESSON ${i+1}</div><div class="name">${lesson.title}</div>`;
+    list.appendChild(btn);
+  });
+}
+renderLessonList();
+
+function goLessons(){ show('screen-lessons'); }
+function openLesson(i){
+  state.lessonIdx = i;
+  document.getElementById('pickTitle').textContent = LESSONS[i].title;
+  document.getElementById('pickSub').textContent = LESSONS[i].sub;
+  show('screen-pick');
+}
+
+function buildRun(idx, tier){
+  const lesson = LESSONS[idx];
+  let items = [];
+  if (tier === 'speed'){
+    items = lesson.items.slice(0,3).map(it => ({...it}));
+  } else {
+    items = lesson.items.map(it => ({...it}));
+    if (!lesson.noExtraReview && (tier === '10' || tier === '15') && idx > 0){
+      items = items.concat(LESSONS[idx-1].items.slice(0,2).map(it => ({...it, review:true})));
+    }
+    if (!lesson.noExtraReview && tier === '15' && idx > 1){
+      items = items.concat(LESSONS[idx-2].items.slice(0,2).map(it => ({...it, combo:true})));
+    }
+  }
+  return items;
+}
+
+function startRun(tier){
+  state.tier = tier;
+  state.flatItems = buildRun(state.lessonIdx, tier);
   state.itemIdx = 0;
   state.gotCount = 0;
-  document.getElementById('missionTag').textContent = run.label.toUpperCase();
+  document.getElementById('missionTag').textContent = LESSONS[state.lessonIdx].title.toUpperCase();
   renderProgress();
   renderItem();
   show('screen-run');
@@ -189,14 +210,17 @@ function startRun(key){
 function renderProgress(){
   const row = document.getElementById('progressRow');
   row.innerHTML = "";
-  state.flatItems.forEach((_, i) => {
+  state.flatItems.forEach((it, i) => {
     const pip = document.createElement('div');
-    pip.className = 'pip' + (i < state.itemIdx ? ' done' : '');
+    let cls = 'pip';
+    if (i < state.itemIdx) cls += (it.review || it.combo) ? ' review' : ' done';
+    pip.className = cls;
     row.appendChild(pip);
   });
 }
 function renderItem(){
   const item = state.flatItems[state.itemIdx];
+  document.getElementById('itemTag').textContent = item.combo ? "combo round" : item.review ? "quick review" : "";
   document.getElementById('signWord').textContent = item.word;
   document.getElementById('watchLink').href = item.link;
 }
@@ -221,11 +245,10 @@ function finishRun(){
   document.getElementById('levelEmoji').textContent = LEVEL_EMOJI[newLevel];
   document.getElementById('levelRank').textContent = newLevel;
   document.getElementById('recapText').textContent =
-    `${RUNS[state.runKey].label}: ${state.gotCount}/${state.flatItems.length} signs landed.`;
+    `${LESSONS[state.lessonIdx].title}: ${state.gotCount}/${state.flatItems.length} signs landed.`;
   show('screen-levelup');
 }
 function pauseRun(){ show('screen-pause'); }
-function goHome(){ show('screen-pick'); }
 </script>
 </body>
 </html>

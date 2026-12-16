@@ -5,145 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Spanish — Run It Back</title>
 <style>
-  :root {
-    --bg: #15161b;
-    --card: #1f212a;
-    --accent: #ff6b35;
-    --accent2: #ffb84d;
-    --text: #f4f1ea;
-    --muted: #9a9ba3;
-    --bronze: #cd7f32;
-    --silver: #c0c0c0;
-    --gold: #ffd700;
-    --platinum: #a8e6e6;
-  }
+  :root { --bg:#15161b; --card:#1f212a; --accent:#ff6b35; --accent2:#ffb84d; --text:#f4f1ea; --muted:#9a9ba3; }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background: radial-gradient(circle at 20% 10%, #23262f 0%, var(--bg) 60%);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    display: flex;
-    justify-content: center;
-    padding: 16px;
-  }
-  .wrap { width: 100%; max-width: 480px; }
-  .topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 18px;
-  }
-  .title { font-size: 22px; font-weight: 800; letter-spacing: 0.5px; }
-  .badge {
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 13px;
-    background: var(--card);
-    border: 2px solid var(--accent);
-  }
-  .screen { display: none; }
-  .screen.active { display: block; }
-  .card {
-    background: var(--card);
-    border-radius: 20px;
-    padding: 22px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.35);
-  }
-  h2 { margin-top: 0; font-size: 20px; }
-  p.sub { color: var(--muted); margin-top: -6px; font-size: 14px; }
-  .lenbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
-  .lenbtn {
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    border: none;
-    border-radius: 16px;
-    padding: 20px 10px;
-    color: #15161b;
-    font-weight: 800;
-    font-size: 17px;
-    cursor: pointer;
-    text-align: center;
-  }
-  .lenbtn small { display: block; font-weight: 600; font-size: 12px; margin-top: 4px; opacity: 0.75; }
-  .lenbtn:active { transform: scale(0.97); }
-  .progress-row { display: flex; gap: 6px; margin: 14px 0 20px; }
-  .pip { flex: 1; height: 8px; border-radius: 999px; background: #33353f; }
-  .pip.done { background: var(--accent); }
-  .mission-tag {
-    display: inline-block;
-    background: #33353f;
-    color: var(--accent2);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-  }
-  .phrase-es {
-    font-size: 30px;
-    font-weight: 800;
-    margin: 10px 0 2px;
-  }
-  .phrase-en {
-    color: var(--muted);
-    font-size: 15px;
-    margin-bottom: 4px;
-  }
-  .phrase-say {
-    color: var(--accent2);
-    font-size: 14px;
-    font-style: italic;
-    margin-bottom: 18px;
-  }
-  .tapbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .tapbtn {
-    border: none;
-    border-radius: 14px;
-    padding: 18px 8px;
-    font-weight: 800;
-    font-size: 15px;
-    cursor: pointer;
-  }
-  .tapbtn.good { background: var(--accent); color: #15161b; }
-  .tapbtn.again { background: #33353f; color: var(--text); }
-  .stopbar { margin-top: 20px; text-align: center; }
-  .stopbtn {
-    background: none;
-    border: none;
-    color: var(--muted);
-    font-size: 13px;
-    text-decoration: underline;
-    cursor: pointer;
-  }
-  .levelup {
-    text-align: center;
-  }
-  .levelup .big {
-    font-size: 54px;
-    margin: 6px 0;
-  }
-  .levelup .rank {
-    font-size: 28px;
-    font-weight: 900;
-    margin-bottom: 4px;
-  }
-  .levelup p { color: var(--muted); font-size: 14px; }
-  .restartbtn {
-    margin-top: 16px;
-    width: 100%;
-    background: var(--accent);
-    border: none;
-    border-radius: 14px;
-    padding: 16px;
-    font-weight: 800;
-    font-size: 15px;
-    color: #15161b;
-    cursor: pointer;
-  }
-  .pausecard { text-align: center; }
-  .pausecard .big { font-size: 40px; }
+  body { margin:0; min-height:100vh; background: radial-gradient(circle at 20% 10%, #23262f 0%, var(--bg) 60%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; display:flex; justify-content:center; padding:16px; }
+  .wrap { width:100%; max-width:480px; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+  .title { font-size:22px; font-weight:800; letter-spacing:0.5px; }
+  .badge { padding:6px 14px; border-radius:999px; font-weight:700; font-size:13px; background:var(--card); border:2px solid var(--accent); }
+  .screen { display:none; }
+  .screen.active { display:block; }
+  .card { background:var(--card); border-radius:20px; padding:22px; box-shadow:0 8px 30px rgba(0,0,0,0.35); }
+  h2 { margin-top:0; font-size:20px; }
+  p.sub { color:var(--muted); margin-top:-6px; font-size:14px; }
+  .backrow { margin-bottom:12px; }
+  .backbtn { background:none; border:none; color:var(--muted); font-size:13px; cursor:pointer; padding:0; }
+  .lessonlist { display:flex; flex-direction:column; gap:10px; margin-top:16px; }
+  .lessonbtn { text-align:left; background:#33353f; border:2px solid transparent; border-radius:14px; padding:14px 16px; color:var(--text); cursor:pointer; }
+  .lessonbtn .num { color:var(--accent2); font-weight:800; font-size:12px; }
+  .lessonbtn .name { font-weight:800; font-size:16px; margin-top:2px; }
+  .lessonbtn:active { border-color:var(--accent); }
+  .lenbtns { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
+  .lenbtn { background:linear-gradient(135deg,var(--accent),var(--accent2)); border:none; border-radius:16px; padding:20px 10px; color:#15161b; font-weight:800; font-size:17px; cursor:pointer; text-align:center; }
+  .lenbtn small { display:block; font-weight:600; font-size:12px; margin-top:4px; opacity:0.75; }
+  .lenbtn:active { transform:scale(0.97); }
+  .progress-row { display:flex; gap:6px; margin:14px 0 20px; }
+  .pip { flex:1; height:8px; border-radius:999px; background:#33353f; }
+  .pip.done { background:var(--accent); }
+  .pip.review { background:var(--accent2); }
+  .mission-tag { display:inline-block; background:#33353f; color:var(--accent2); font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+  .tagline { font-size:12px; color:var(--muted); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.5px; }
+  .phrase-es { font-size:30px; font-weight:800; margin:4px 0 2px; }
+  .phrase-en { color:var(--muted); font-size:15px; margin-bottom:4px; }
+  .phrase-say { color:var(--accent2); font-size:14px; font-style:italic; margin-bottom:18px; }
+  .tapbtns { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .tapbtn { border:none; border-radius:14px; padding:18px 8px; font-weight:800; font-size:15px; cursor:pointer; }
+  .tapbtn.good { background:var(--accent); color:#15161b; }
+  .tapbtn.again { background:#33353f; color:var(--text); }
+  .stopbar { margin-top:20px; text-align:center; }
+  .stopbtn { background:none; border:none; color:var(--muted); font-size:13px; text-decoration:underline; cursor:pointer; }
+  .levelup { text-align:center; }
+  .levelup .big { font-size:54px; margin:6px 0; }
+  .levelup .rank { font-size:28px; font-weight:900; margin-bottom:4px; }
+  .levelup p { color:var(--muted); font-size:14px; }
+  .restartbtn { margin-top:16px; width:100%; background:var(--accent); border:none; border-radius:14px; padding:16px; font-weight:800; font-size:15px; color:#15161b; cursor:pointer; }
+  .pausecard { text-align:center; }
+  .pausecard .big { font-size:40px; }
 </style>
 </head>
 <body>
@@ -153,25 +59,33 @@
     <div class="badge" id="levelBadge">Bronze</div>
   </div>
 
-  <!-- PICK LENGTH -->
-  <div class="screen active" id="screen-pick">
+  <div class="screen active" id="screen-lessons">
     <div class="card">
-      <h2>Pick your run</h2>
+      <h2>Pick a lesson</h2>
       <p class="sub">Mexican Spanish · talk to your classmates</p>
+      <div class="lessonlist" id="lessonList"></div>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-pick">
+    <div class="card">
+      <div class="backrow"><button class="backbtn" onclick="goLessons()">&larr; lessons</button></div>
+      <h2 id="pickTitle">Pick your run</h2>
+      <p class="sub" id="pickSub"></p>
       <div class="lenbtns">
-        <button class="lenbtn" onclick="startRun('speedrun')">⚡ Speedrun<small>2 min</small></button>
-        <button class="lenbtn" onclick="startRun('spawn')">🛹 Spawn Screen<small>5 min</small></button>
-        <button class="lenbtn" onclick="startRun('fullmatch')">🧩 Full Match<small>10 min</small></button>
-        <button class="lenbtn" onclick="startRun('ranked')">🏆 Ranked Session<small>15 min</small></button>
+        <button class="lenbtn" onclick="startRun('speed')">⚡ Speedrun<small>2 min</small></button>
+        <button class="lenbtn" onclick="startRun('5')">🛹 Main Run<small>5 min</small></button>
+        <button class="lenbtn" onclick="startRun('10')">🧩 Full Match<small>10 min</small></button>
+        <button class="lenbtn" onclick="startRun('15')">🏆 Ranked Session<small>15 min</small></button>
       </div>
     </div>
   </div>
 
-  <!-- RUNNING -->
   <div class="screen" id="screen-run">
     <div class="card">
       <span class="mission-tag" id="missionTag">MISSION</span>
       <div class="progress-row" id="progressRow"></div>
+      <div class="tagline" id="itemTag"></div>
       <div class="phrase-es" id="phraseEs">—</div>
       <div class="phrase-en" id="phraseEn">—</div>
       <div class="phrase-say" id="phraseSay"></div>
@@ -183,24 +97,22 @@
     </div>
   </div>
 
-  <!-- PAUSED -->
   <div class="screen" id="screen-pause">
     <div class="card pausecard">
       <div class="big">⏸️</div>
       <h2>Paused mid-run</h2>
       <p class="sub">Nice work — nothing lost. Pick up anytime.</p>
-      <button class="restartbtn" onclick="goHome()">Back to runs</button>
+      <button class="restartbtn" onclick="goLessons()">Back to lessons</button>
     </div>
   </div>
 
-  <!-- LEVEL UP -->
   <div class="screen" id="screen-levelup">
     <div class="card levelup">
       <div class="big" id="levelEmoji">🥉</div>
       <div class="rank" id="levelRank">Bronze</div>
       <p>Run complete — recap time.</p>
       <p id="recapText" class="sub"></p>
-      <button class="restartbtn" onclick="goHome()">Run it back</button>
+      <button class="restartbtn" onclick="goLessons()">Run it back</button>
     </div>
   </div>
 </div>
@@ -210,40 +122,52 @@ const LS_KEY = "spanish_level";
 const LEVELS = ["Bronze","Silver","Gold","Platinum"];
 const LEVEL_EMOJI = {Bronze:"🥉",Silver:"🥈",Gold:"🥇",Platinum:"💎"};
 
-const BLOCK_A = [
-  {es:"¡Hola!", en:"Hello!", say:"OH-lah"},
-  {es:"Me llamo...", en:"My name is...", say:"meh YAH-moh"},
-  {es:"¿Cómo estás?", en:"How are you?", say:"KOH-moh es-TAHS"},
-  {es:"Qué onda", en:"What's up", say:"keh OHN-dah"},
-  {es:"Nos vemos", en:"See you later", say:"nohs VEH-mohs"}
-];
-const BLOCK_B = [
-  {es:"uno, dos, tres", en:"one, two, three", say:"OO-noh, dohs, trehs"},
-  {es:"rojo", en:"red", say:"ROH-hoh"},
-  {es:"azul", en:"blue", say:"ah-SOOL"},
-  {es:"verde", en:"green", say:"VEHR-deh"},
-  {es:"amarillo", en:"yellow", say:"ah-mah-REE-yoh"}
-];
-const BLOCK_C = [
-  {es:"¿Qué tal?", en:"What's going on?", say:"keh TAHL"},
-  {es:"Me gusta...", en:"I like...", say:"meh GOOS-tah"},
-  {es:"¿Quieres jugar?", en:"Want to play?", say:"kee-EH-rehs hoo-GAHR"}
+function ph(es, en, say){ return {es, en, say}; }
+
+const LESSONS = [
+  { title:"Spawn Screen", sub:"Greetings", items:[
+      ph("¡Hola!","Hello!","OH-lah"),
+      ph("Me llamo...","My name is...","meh YAH-moh"),
+      ph("¿Cómo estás?","How are you?","KOH-moh es-TAHS"),
+      ph("Qué onda","What's up","keh OHN-dah"),
+      ph("Nos vemos","See you later","nohs VEH-mohs")
+  ]},
+  { title:"Rubik's Round", sub:"Numbers & colors", items:[
+      ph("uno, dos, tres","one, two, three","OO-noh, dohs, trehs"),
+      ph("rojo","red","ROH-hoh"),
+      ph("azul","blue","ah-SOOL"),
+      ph("verde","green","VEHR-deh"),
+      ph("amarillo","yellow","ah-mah-REE-yoh")
+  ]},
+  { title:"Streaming Chat", sub:"Classmate small talk", items:[
+      ph("¿Qué tal?","What's going on?","keh TAHL"),
+      ph("Me gusta...","I like...","meh GOOS-tah"),
+      ph("¿Quieres jugar?","Want to play?","kee-EH-rehs hoo-GAHR"),
+      ph("Nos vemos luego","See you later","nohs VEH-mohs loo-EH-goh"),
+      ph("Te veo después","See you after","teh VEH-oh des-poo-EHS")
+  ]},
+  { title:"Hallway Pass", sub:"School vocab", items:[
+      ph("el baño","the bathroom","el BAH-nyoh"),
+      ph("el/la maestro/a","the teacher","el/la mah-EHS-troh/trah"),
+      ph("la mochila","the backpack","lah moh-CHEE-lah"),
+      ph("el lápiz","the pencil","el LAH-pees"),
+      ph("amigo/amiga","friend","ah-MEE-goh/gah")
+  ]},
+  { title:"Lunch Drop", sub:"Food & feelings", items:[
+      ph("Tengo hambre","I'm hungry","TEN-goh AHM-breh"),
+      ph("Me encanta","I love it","meh en-KAHN-tah"),
+      ph("Está rico","It's tasty","es-TAH REE-koh"),
+      ph("agua","water","AH-gwah"),
+      ph("Más, por favor","More, please","mahs por fah-VOR")
+  ]}
 ];
 
-const RUNS = {
-  speedrun: {label:"Speedrun", blocks:[BLOCK_A]},
-  spawn: {label:"Spawn Screen", blocks:[BLOCK_A]},
-  fullmatch: {label:"Full Match", blocks:[BLOCK_A, BLOCK_B]},
-  ranked: {label:"Ranked Session", blocks:[BLOCK_A, BLOCK_B, BLOCK_C]}
-};
-
-let state = { runKey:null, blockIdx:0, itemIdx:0, flatItems:[], gotCount:0 };
+let state = { lessonIdx:null, tier:null, flatItems:[], itemIdx:0, gotCount:0 };
 
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
 }
-
 function loadLevel(){
   let lv = localStorage.getItem(LS_KEY) || "Bronze";
   document.getElementById('levelBadge').textContent = lv;
@@ -251,52 +175,80 @@ function loadLevel(){
 }
 loadLevel();
 
-function startRun(key){
-  const run = RUNS[key];
-  state.runKey = key;
-  state.flatItems = run.blocks.flat();
+function renderLessonList(){
+  const list = document.getElementById('lessonList');
+  list.innerHTML = "";
+  LESSONS.forEach((lesson, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'lessonbtn';
+    btn.onclick = () => openLesson(i);
+    btn.innerHTML = `<div class="num">LESSON ${i+1}</div><div class="name">${lesson.title} — ${lesson.sub}</div>`;
+    list.appendChild(btn);
+  });
+}
+renderLessonList();
+
+function goLessons(){ show('screen-lessons'); }
+function openLesson(i){
+  state.lessonIdx = i;
+  document.getElementById('pickTitle').textContent = LESSONS[i].title;
+  document.getElementById('pickSub').textContent = LESSONS[i].sub;
+  show('screen-pick');
+}
+
+function buildRun(idx, tier){
+  const lesson = LESSONS[idx];
+  let items = [];
+  if (tier === 'speed'){
+    items = lesson.items.slice(0,3).map(it => ({...it}));
+  } else {
+    items = lesson.items.map(it => ({...it}));
+    if ((tier === '10' || tier === '15') && idx > 0){
+      items = items.concat(LESSONS[idx-1].items.slice(0,2).map(it => ({...it, review:true})));
+    }
+    if (tier === '15' && idx > 1){
+      items = items.concat(LESSONS[idx-2].items.slice(0,2).map(it => ({...it, combo:true})));
+    }
+  }
+  return items;
+}
+
+function startRun(tier){
+  state.tier = tier;
+  state.flatItems = buildRun(state.lessonIdx, tier);
   state.itemIdx = 0;
   state.gotCount = 0;
-  document.getElementById('missionTag').textContent = run.label.toUpperCase();
+  document.getElementById('missionTag').textContent = LESSONS[state.lessonIdx].title.toUpperCase();
   renderProgress();
   renderItem();
   show('screen-run');
 }
-
 function renderProgress(){
   const row = document.getElementById('progressRow');
   row.innerHTML = "";
-  state.flatItems.forEach((_, i) => {
+  state.flatItems.forEach((it, i) => {
     const pip = document.createElement('div');
-    pip.className = 'pip' + (i < state.itemIdx ? ' done' : '');
+    let cls = 'pip';
+    if (i < state.itemIdx) cls += (it.review || it.combo) ? ' review' : ' done';
+    pip.className = cls;
     row.appendChild(pip);
   });
 }
-
 function renderItem(){
   const item = state.flatItems[state.itemIdx];
+  document.getElementById('itemTag').textContent = item.combo ? "combo round" : item.review ? "quick review" : "";
   document.getElementById('phraseEs').textContent = item.es;
   document.getElementById('phraseEn').textContent = item.en;
   document.getElementById('phraseSay').textContent = "say it: " + item.say;
 }
-
-function tapGood(){
-  state.gotCount++;
-  advance();
-}
-function tapAgain(){
-  advance();
-}
+function tapGood(){ state.gotCount++; advance(); }
+function tapAgain(){ advance(); }
 function advance(){
   state.itemIdx++;
-  if (state.itemIdx >= state.flatItems.length){
-    finishRun();
-    return;
-  }
+  if (state.itemIdx >= state.flatItems.length){ finishRun(); return; }
   renderProgress();
   renderItem();
 }
-
 function finishRun(){
   const pct = state.gotCount / state.flatItems.length;
   let cur = loadLevel();
@@ -310,12 +262,10 @@ function finishRun(){
   document.getElementById('levelEmoji').textContent = LEVEL_EMOJI[newLevel];
   document.getElementById('levelRank').textContent = newLevel;
   document.getElementById('recapText').textContent =
-    `${RUNS[state.runKey].label}: ${state.gotCount}/${state.flatItems.length} landed clean.`;
+    `${LESSONS[state.lessonIdx].title}: ${state.gotCount}/${state.flatItems.length} landed clean.`;
   show('screen-levelup');
 }
-
 function pauseRun(){ show('screen-pause'); }
-function goHome(){ show('screen-pick'); }
 </script>
 </body>
 </html>

@@ -5,72 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Coding — Logic Runs</title>
 <style>
-  :root {
-    --bg: #0c0f14;
-    --card: #141922;
-    --accent: #39ff8f;
-    --accent2: #00c2d1;
-    --text: #e9fff2;
-    --muted: #7d8b8a;
-    --bronze: #cd7f32;
-    --silver: #c0c0c0;
-    --gold: #ffd700;
-    --platinum: #a8e6e6;
-  }
+  :root { --bg:#0c0f14; --card:#141922; --accent:#39ff8f; --accent2:#00c2d1; --text:#e9fff2; --muted:#7d8b8a; }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background: radial-gradient(circle at 80% 0%, #10261c 0%, var(--bg) 60%);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    display: flex;
-    justify-content: center;
-    padding: 16px;
-  }
-  .wrap { width: 100%; max-width: 480px; }
-  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-  .title { font-size: 22px; font-weight: 800; }
-  .badge { padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; background: var(--card); border: 2px solid var(--accent); }
-  .screen { display: none; }
-  .screen.active { display: block; }
-  .card { background: var(--card); border-radius: 20px; padding: 22px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
-  h2 { margin-top: 0; font-size: 20px; }
-  p.sub { color: var(--muted); margin-top: -6px; font-size: 14px; }
-  .lenbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
-  .lenbtn { background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; border-radius: 16px; padding: 20px 10px; color: #0c0f14; font-weight: 800; font-size: 17px; cursor: pointer; text-align: center; }
-  .lenbtn small { display: block; font-weight: 600; font-size: 12px; margin-top: 4px; opacity: 0.75; }
-  .lenbtn:active { transform: scale(0.97); }
-  .progress-row { display: flex; gap: 6px; margin: 14px 0 20px; }
-  .pip { flex: 1; height: 8px; border-radius: 999px; background: #233; }
-  .pip.done { background: var(--accent); }
-  .mission-tag { display: inline-block; background: #1c2430; color: var(--accent); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
-  .rule-box {
-    background: #0c0f14;
-    border: 2px solid #233;
-    border-radius: 14px;
-    padding: 16px;
-    margin: 10px 0 18px;
-    font-family: "SF Mono", Menlo, monospace;
-    font-size: 17px;
-    line-height: 1.5;
-  }
-  .rule-box .kw { color: var(--accent); font-weight: 800; }
-  .rule-box .kw2 { color: var(--accent2); font-weight: 800; }
-  .obstacle-sub { color: var(--muted); font-size: 13px; margin-bottom: 4px; }
-  .tapbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .tapbtn { border: none; border-radius: 14px; padding: 18px 8px; font-weight: 800; font-size: 15px; cursor: pointer; }
-  .tapbtn.good { background: var(--accent); color: #0c0f14; }
-  .tapbtn.again { background: #1c2430; color: var(--text); }
-  .stopbar { margin-top: 20px; text-align: center; }
-  .stopbtn { background: none; border: none; color: var(--muted); font-size: 13px; text-decoration: underline; cursor: pointer; }
-  .levelup { text-align: center; }
-  .levelup .big { font-size: 54px; margin: 6px 0; }
-  .levelup .rank { font-size: 28px; font-weight: 900; margin-bottom: 4px; }
-  .levelup p { color: var(--muted); font-size: 14px; }
-  .restartbtn { margin-top: 16px; width: 100%; background: var(--accent); border: none; border-radius: 14px; padding: 16px; font-weight: 800; font-size: 15px; color: #0c0f14; cursor: pointer; }
-  .pausecard { text-align: center; }
-  .pausecard .big { font-size: 40px; }
+  body { margin:0; min-height:100vh; background: radial-gradient(circle at 80% 0%, #10261c 0%, var(--bg) 60%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; display:flex; justify-content:center; padding:16px; }
+  .wrap { width:100%; max-width:480px; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+  .title { font-size:22px; font-weight:800; }
+  .badge { padding:6px 14px; border-radius:999px; font-weight:700; font-size:13px; background:var(--card); border:2px solid var(--accent); }
+  .screen { display:none; }
+  .screen.active { display:block; }
+  .card { background:var(--card); border-radius:20px; padding:22px; box-shadow:0 8px 30px rgba(0,0,0,0.5); }
+  h2 { margin-top:0; font-size:20px; }
+  p.sub { color:var(--muted); margin-top:-6px; font-size:14px; }
+  .backrow { margin-bottom:12px; }
+  .backbtn { background:none; border:none; color:var(--muted); font-size:13px; cursor:pointer; padding:0; }
+  .lessonlist { display:flex; flex-direction:column; gap:10px; margin-top:16px; }
+  .lessonbtn { text-align:left; background:#1c2430; border:2px solid transparent; border-radius:14px; padding:14px 16px; color:var(--text); cursor:pointer; }
+  .lessonbtn .num { color:var(--accent2); font-weight:800; font-size:12px; }
+  .lessonbtn .name { font-weight:800; font-size:16px; margin-top:2px; }
+  .lessonbtn:active { border-color:var(--accent); }
+  .lenbtns { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
+  .lenbtn { background:linear-gradient(135deg,var(--accent),var(--accent2)); border:none; border-radius:16px; padding:20px 10px; color:#0c0f14; font-weight:800; font-size:17px; cursor:pointer; text-align:center; }
+  .lenbtn small { display:block; font-weight:600; font-size:12px; margin-top:4px; opacity:0.75; }
+  .lenbtn:active { transform:scale(0.97); }
+  .progress-row { display:flex; gap:6px; margin:14px 0 20px; }
+  .pip { flex:1; height:8px; border-radius:999px; background:#233; }
+  .pip.done { background:var(--accent); }
+  .pip.review { background:var(--accent2); }
+  .mission-tag { display:inline-block; background:#1c2430; color:var(--accent); font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+  .rule-box { background:#0c0f14; border:2px solid #233; border-radius:14px; padding:16px; margin:10px 0 18px; font-family:"SF Mono",Menlo,monospace; font-size:17px; line-height:1.5; }
+  .rule-box .kw { color:var(--accent); font-weight:800; }
+  .rule-box .kw2 { color:var(--accent2); font-weight:800; }
+  .obstacle-sub { color:var(--muted); font-size:13px; margin-bottom:4px; text-transform:uppercase; letter-spacing:0.5px; }
+  .tapbtns { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .tapbtn { border:none; border-radius:14px; padding:18px 8px; font-weight:800; font-size:15px; cursor:pointer; }
+  .tapbtn.good { background:var(--accent); color:#0c0f14; }
+  .tapbtn.again { background:#1c2430; color:var(--text); }
+  .stopbar { margin-top:20px; text-align:center; }
+  .stopbtn { background:none; border:none; color:var(--muted); font-size:13px; text-decoration:underline; cursor:pointer; }
+  .levelup { text-align:center; }
+  .levelup .big { font-size:54px; margin:6px 0; }
+  .levelup .rank { font-size:28px; font-weight:900; margin-bottom:4px; }
+  .levelup p { color:var(--muted); font-size:14px; }
+  .restartbtn { margin-top:16px; width:100%; background:var(--accent); border:none; border-radius:14px; padding:16px; font-weight:800; font-size:15px; color:#0c0f14; cursor:pointer; }
+  .pausecard { text-align:center; }
+  .pausecard .big { font-size:40px; }
 </style>
 </head>
 <body>
@@ -80,15 +59,24 @@
     <div class="badge" id="levelBadge">Bronze</div>
   </div>
 
-  <div class="screen active" id="screen-pick">
+  <div class="screen active" id="screen-lessons">
     <div class="card">
-      <h2>Pick your run</h2>
+      <h2>Pick a lesson</h2>
       <p class="sub">Logic through Geometry Dash + Fortnite moves</p>
+      <div class="lessonlist" id="lessonList"></div>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-pick">
+    <div class="card">
+      <div class="backrow"><button class="backbtn" onclick="goLessons()">&larr; lessons</button></div>
+      <h2 id="pickTitle">Pick your run</h2>
+      <p class="sub" id="pickSub"></p>
       <div class="lenbtns">
-        <button class="lenbtn" onclick="startRun('quickpatch')">⚡ Quick Patch<small>2 min</small></button>
-        <button class="lenbtn" onclick="startRun('ifjump')">🧱 If This, Jump<small>5 min</small></button>
-        <button class="lenbtn" onclick="startRun('boss')">👾 Boss Level<small>10 min</small></button>
-        <button class="lenbtn" onclick="startRun('speedloop')">🏆 Speed + Loop<small>15 min</small></button>
+        <button class="lenbtn" onclick="startRun('speed')">⚡ Quick Patch<small>2 min</small></button>
+        <button class="lenbtn" onclick="startRun('5')">🧱 Main Run<small>5 min</small></button>
+        <button class="lenbtn" onclick="startRun('10')">👾 Boss Level<small>10 min</small></button>
+        <button class="lenbtn" onclick="startRun('15')">🏆 Speed + Loop<small>15 min</small></button>
       </div>
     </div>
   </div>
@@ -112,7 +100,7 @@
       <div class="big">⏸️</div>
       <h2>Paused mid-run</h2>
       <p class="sub">Nice work — nothing lost. Pick up anytime.</p>
-      <button class="restartbtn" onclick="goHome()">Back to runs</button>
+      <button class="restartbtn" onclick="goLessons()">Back to lessons</button>
     </div>
   </div>
 
@@ -122,7 +110,7 @@
       <div class="rank" id="levelRank">Bronze</div>
       <p>Run complete — recap time.</p>
       <p id="recapText" class="sub"></p>
-      <button class="restartbtn" onclick="goHome()">Run it back</button>
+      <button class="restartbtn" onclick="goLessons()">Run it back</button>
     </div>
   </div>
 </div>
@@ -137,28 +125,35 @@ function rule(ifPart, thenPart, elsePart){
   if (elsePart) html += `<br><span class="kw2">ELSE</span> ${elsePart}`;
   return html;
 }
+function item(label, html){ return {label, html}; }
 
-const BLOCK_A = [
-  {label:"Obstacle 1", rule: rule("spike ahead", "jump")},
-  {label:"Obstacle 2", rule: rule("gap ahead", "double-jump")},
-  {label:"Obstacle 3", rule: rule("wall ahead", "duck")}
-];
-const BLOCK_B = [
-  {label:"Obstacle 4 (branch)", rule: rule("spike ahead", "jump", "slide under instead")}
-];
-const BLOCK_C = [
-  {label:"Loot Loop — card 1", rule: rule("chest nearby", "open it, <span class=\"kw2\">LOOP</span>: check 3 total", "rotate to next zone")},
-  {label:"Loot Loop — card 2", rule: rule("3 chests checked", "rotate", "")}
+const LESSONS = [
+  { title:"If This, Then Jump", sub:"Conditionals (IF/THEN)", items:[
+      item("Obstacle 1", rule("spike ahead","jump")),
+      item("Obstacle 2", rule("gap ahead","double-jump")),
+      item("Obstacle 3", rule("wall ahead","duck"))
+  ]},
+  { title:"Boss Branch", sub:"If/else branching", items:[
+      item("Obstacle 4 (branch)", rule("spike ahead","jump","slide under instead")),
+      item("Obstacle 5 (branch)", rule("gap ahead","double-jump","wall-run across instead"))
+  ]},
+  { title:"Loot Loop", sub:"Loops", items:[
+      item("Loot Loop — card 1", rule("chest nearby","open it, <span class=\"kw2\">LOOP</span>: check 3 total","rotate to next zone")),
+      item("Loot Loop — card 2", rule("3 chests checked","rotate",""))
+  ]},
+  { title:"Variable Vault", sub:"Variables", items:[
+      item("Score counter", `A <span class="kw">variable</span> is a number that changes.<br>Pick an object — it starts at <span class="kw2">score = 0</span>.`),
+      item("Event 1", `Picked up a chest: <span class="kw2">score += 10</span>. Say the new total out loud.`),
+      item("Event 2", `Took a hit: <span class="kw2">score -= 5</span>. Say the new total out loud.`)
+  ]},
+  { title:"Function Forge", sub:"Functions / reusable moves", items:[
+      item("Define it", `A <span class="kw">function</span> is a named move you can call again.<br>Name a combo move: <span class="kw2">comboA()</span> = 3 steps you choose.`),
+      item("Call it ×1", `Call <span class="kw2">comboA()</span> — run the 3 steps once.`),
+      item("Call it ×2", `Call <span class="kw2">comboA()</span> again — same steps, no re-explaining.`)
+  ]}
 ];
 
-const RUNS = {
-  quickpatch: {label:"Quick Patch", blocks:[[BLOCK_A[0]]]},
-  ifjump: {label:"If This, Then Jump", blocks:[BLOCK_A]},
-  boss: {label:"Boss Level", blocks:[BLOCK_A, BLOCK_B]},
-  speedloop: {label:"Speed + Loop", blocks:[BLOCK_A, BLOCK_B, BLOCK_C]}
-};
-
-let state = { runKey:null, itemIdx:0, flatItems:[], gotCount:0 };
+let state = { lessonIdx:null, tier:null, flatItems:[], itemIdx:0, gotCount:0 };
 
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
@@ -171,13 +166,50 @@ function loadLevel(){
 }
 loadLevel();
 
-function startRun(key){
-  const run = RUNS[key];
-  state.runKey = key;
-  state.flatItems = run.blocks.flat();
+function renderLessonList(){
+  const list = document.getElementById('lessonList');
+  list.innerHTML = "";
+  LESSONS.forEach((lesson, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'lessonbtn';
+    btn.onclick = () => openLesson(i);
+    btn.innerHTML = `<div class="num">LESSON ${i+1}</div><div class="name">${lesson.title} — ${lesson.sub}</div>`;
+    list.appendChild(btn);
+  });
+}
+renderLessonList();
+
+function goLessons(){ show('screen-lessons'); }
+function openLesson(i){
+  state.lessonIdx = i;
+  document.getElementById('pickTitle').textContent = LESSONS[i].title;
+  document.getElementById('pickSub').textContent = LESSONS[i].sub;
+  show('screen-pick');
+}
+
+function buildRun(idx, tier){
+  const lesson = LESSONS[idx];
+  let items = [];
+  if (tier === 'speed'){
+    items = lesson.items.slice(0,1).map(it => ({...it}));
+  } else {
+    items = lesson.items.map(it => ({...it}));
+    if ((tier === '10' || tier === '15') && idx > 0){
+      items = items.concat(LESSONS[idx-1].items.slice(0,1).map(it => ({...it, review:true})));
+    }
+    if (tier === '15' && idx > 1){
+      items = items.concat(LESSONS[idx-2].items.slice(0,1).map(it => ({...it, combo:true})));
+    }
+  }
+  return items;
+}
+
+function startRun(tier){
+  state.tier = tier;
+  state.flatItems = buildRun(state.lessonIdx, tier);
   state.itemIdx = 0;
   state.gotCount = 0;
-  document.getElementById('missionTag').textContent = run.label.toUpperCase();
+  document.getElementById('missionTag').textContent = LESSONS[state.lessonIdx].title.toUpperCase();
   renderProgress();
   renderItem();
   show('screen-run');
@@ -185,16 +217,19 @@ function startRun(key){
 function renderProgress(){
   const row = document.getElementById('progressRow');
   row.innerHTML = "";
-  state.flatItems.forEach((_, i) => {
+  state.flatItems.forEach((it, i) => {
     const pip = document.createElement('div');
-    pip.className = 'pip' + (i < state.itemIdx ? ' done' : '');
+    let cls = 'pip';
+    if (i < state.itemIdx) cls += (it.review || it.combo) ? ' review' : ' done';
+    pip.className = cls;
     row.appendChild(pip);
   });
 }
 function renderItem(){
   const item = state.flatItems[state.itemIdx];
-  document.getElementById('obstacleLabel').textContent = item.label;
-  document.getElementById('ruleBox').innerHTML = item.rule;
+  document.getElementById('obstacleLabel').textContent =
+    (item.combo ? "combo round · " : item.review ? "quick review · " : "") + item.label;
+  document.getElementById('ruleBox').innerHTML = item.html;
 }
 function tapGood(){ state.gotCount++; advance(); }
 function tapAgain(){ advance(); }
@@ -217,11 +252,10 @@ function finishRun(){
   document.getElementById('levelEmoji').textContent = LEVEL_EMOJI[newLevel];
   document.getElementById('levelRank').textContent = newLevel;
   document.getElementById('recapText').textContent =
-    `${RUNS[state.runKey].label}: ${state.gotCount}/${state.flatItems.length} ran clean.`;
+    `${LESSONS[state.lessonIdx].title}: ${state.gotCount}/${state.flatItems.length} ran clean.`;
   show('screen-levelup');
 }
 function pauseRun(){ show('screen-pause'); }
-function goHome(){ show('screen-pick'); }
 </script>
 </body>
 </html>
