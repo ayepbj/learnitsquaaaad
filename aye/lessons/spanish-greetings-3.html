@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Spanish Lesson 3 — Numbers & Contact Info</title>
+<style>
+  * { box-sizing: border-box; }
+  body { background:#FAF6EF; font-family:-apple-system,'Segoe UI',Verdana,sans-serif; color:#2A2630; margin:0; padding:24px; max-width:680px; margin:0 auto; line-height:1.5; }
+  h1 { font-size:26px; color:#5B3E96; margin-bottom:4px; }
+  .sub { color:#6B6570; font-size:16px; margin-bottom:28px; }
+  .panel { background:#fff; border:3px solid #D9CCF2; border-radius:18px; padding:20px; margin-bottom:20px; display:none; }
+  .panel.active { display:block; }
+  .prompt { font-size:18px; margin-bottom:16px; }
+  .target { font-size:30px; font-weight:700; color:#5B3E96; letter-spacing:2px; margin:10px 0 18px; text-align:center; background:#F3EEFC; border-radius:14px; padding:14px; }
+  .build-row { min-height:48px; border:3px dashed #D9CCF2; border-radius:14px; padding:10px; display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .chip { background:#7C5CBF; color:white; border-radius:999px; padding:8px 14px; font-size:16px; }
+  .bank { display:flex; flex-wrap:wrap; gap:10px; }
+  .word-card { background:white; border:3px solid #D9CCF2; border-radius:14px; padding:12px 16px; font-size:17px; cursor:pointer; }
+  .word-card.used { opacity:.3; pointer-events:none; }
+  button { background:#7C5CBF; color:white; border:none; border-radius:999px; padding:13px 24px; font-size:16px; font-weight:600; cursor:pointer; margin-top:14px; margin-right:8px; }
+  button.ghost { background:white; color:#7C5CBF; border:3px solid #7C5CBF; }
+  .progress { display:flex; gap:8px; margin-bottom:20px; }
+  .dot { width:14px; height:14px; border-radius:50%; background:#E3DAF4; }
+  .dot.done { background:#7C5CBF; }
+  .why { background:#FFF6E9; border-left:4px solid #E0A93A; border-radius:8px; padding:10px 14px; margin-top:12px; font-size:15px; display:none; }
+  .why.show { display:block; }
+  #result { font-size:16px; margin-top:8px; min-height:22px; }
+</style>
+</head>
+<body>
+<h1>Numbers & Contact Info</h1>
+<div class="sub">Spanish Lesson 3 — build the number instead of just reading it</div>
+<div class="progress" id="progress"></div>
+<div id="quiz"></div>
+
+<script>
+function progress(item, correct){ if(!window.LearnProgress) return; if(correct===undefined) window.LearnProgress.markSeen('spanish',item); else window.LearnProgress.recordAttempt('spanish',item,correct); }
+
+// Each round: a digit string shows at top. Tap the Spanish number words,
+// in order, to build it. Wrong tap removed with a why; bank reshuffled
+// each round so you can't just memorize position.
+const ROUNDS = [
+  { digits: "15", item:"num_15", words: ["quince","catorce","cincuenta"], answer:["quince"], why: { quince:null, catorce:"\"Catorce\" is 14 — close, but one off.", cincuenta:"\"Cincuenta\" is 50 — wrong order of magnitude." } },
+  { digits: "20", item:"num_20", words: ["doce","veinte","dos"], answer:["veinte"], why: { doce:"\"Doce\" is 12.", dos:"\"Dos\" is just 2, not 20." } },
+  { digits: "30-5", item:"num_35", words: ["treinta","y","cinco","trece"], answer:["treinta","y","cinco"], why: { trece:"\"Trece\" is 13 — the teens use a different pattern than 30+." } },
+  { digits: "919", item:"area_code", words: ["nueve","uno","nueve","ocho","cero"], answer:["nueve","uno","nueve"], why: { ocho:"That's 8, not part of this number.", cero:"That's 0, not needed here \u2014 only three digits were asked for." } },
+  { digits: "contacto", item:"pedir_numero", words: ["¿Cuál es tu número?","¿Cómo te llamas?","¿Qué hora es?"], answer:["¿Cuál es tu número?"], why: { "¿Cómo te llamas?":"That's asking a name, not a phone number.", "¿Qué hora es?":"That's asking the time." }, special:"phrase" }
+];
+
+let round = 0;
+let built = [];
+let bank = [];
+
+function render(){
+  const quiz = document.getElementById('quiz');
+  const total = ROUNDS.length;
+  const prog = document.getElementById('progress');
+  prog.innerHTML = '';
+  for (let i=0;i<total;i++){ const d=document.createElement('div'); d.className='dot'+(i<round?' done':''); prog.appendChild(d); }
+
+  if (round >= total){
+    quiz.innerHTML = `<div class="panel active"><p class="prompt">That covers numbers through the 30s, a phone number read-out, and how to actually ask someone for their number — the full contact-exchange set.</p></div>`;
+    return;
+  }
+  const r = ROUNDS[round];
+  built = [];
+  bank = [...r.words];
+  const label = r.special === "phrase" ? "Tap the phrase that means:" : "Build this number:";
+  const display = r.special === "phrase" ? "\u201cWhat's your number?\u201d" : r.digits;
+  quiz.innerHTML = `<div class="panel active">
+    <p class="prompt">${label}</p>
+    <div class="target">${display}</div>
+    <div class="build-row" id="buildRow"></div>
+    <div class="bank" id="bank"></div>
+    <div id="result"></div>
+    <div class="why" id="whyBox"></div>
+    <div>
+      <button class="ghost" id="clearBtn" onclick="clearBuilt()">Clear</button>
+      <button id="continueBtn" style="display:none" onclick="advance()">Continue →</button>
+    </div>
+  </div>`;
+  renderBank();
+  renderBuilt();
+}
+function renderBank(){
+  document.getElementById('bank').innerHTML = bank.map((w,i) =>
+    `<div class="word-card" data-w="${w}" onclick="tapWord(${i})">${w}</div>`).join('');
+}
+function renderBuilt(){
+  document.getElementById('buildRow').innerHTML = built.map(w => `<div class="chip">${w}</div>`).join('');
+}
+function tapWord(i){
+  const r = ROUNDS[round];
+  const w = bank[i];
+  built.push(w);
+  renderBuilt();
+  document.querySelectorAll('.word-card')[i].classList.add('used');
+  checkProgress(r, w);
+}
+function checkProgress(r, lastWord){
+  const target = r.answer;
+  const correctSoFar = target.slice(0, built.length).every((w,i) => w === built[i]);
+  if (!correctSoFar){
+    document.getElementById('result').textContent = "Not quite that one.";
+    const why = document.getElementById('whyBox');
+    why.textContent = r.why[lastWord] || "That doesn't fit here \u2014 try the next option.";
+    why.classList.add('show');
+    progress(r.item, false);
+    setTimeout(clearBuilt, 1600);
+    return;
+  }
+  if (built.length === target.length){
+    document.getElementById('result').textContent = "Built it correctly.";
+    document.getElementById('whyBox').classList.remove('show');
+    progress(r.item, true);
+    document.getElementById('continueBtn').style.display = 'inline-block';
+  }
+}
+function clearBuilt(){
+  built = [];
+  renderBuilt();
+  document.querySelectorAll('.word-card').forEach(c => c.classList.remove('used'));
+  document.getElementById('result').textContent = '';
+  document.getElementById('whyBox').classList.remove('show');
+}
+function advance(){ round++; render(); }
+render();
+</script>
+</body>
+</html>

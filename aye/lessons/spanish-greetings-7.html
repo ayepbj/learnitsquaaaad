@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Spanish Lesson 7 — Polite Requests &amp; Closings</title>
+<style>
+  * { box-sizing: border-box; }
+  body { background:#FAF6EF; font-family:-apple-system,'Segoe UI',Verdana,sans-serif; color:#2A2630; margin:0; padding:24px; max-width:680px; margin:0 auto; line-height:1.5; }
+  h1 { font-size:26px; color:#5B3E96; margin-bottom:4px; }
+  .sub { color:#6B6570; font-size:16px; margin-bottom:20px; }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:16px; }
+  .card { background:white; border:3px solid #D9CCF2; border-radius:14px; padding:14px; font-size:16px; cursor:pointer; min-height:56px; display:flex; align-items:center; justify-content:center; text-align:center; }
+  .card.selected { border-color:#7C5CBF; background:#F3EEFC; }
+  .card.matched { border-color:#4CAF8E; background:#EAF8F2; opacity:.6; cursor:default; }
+  .card.wrong { border-color:#D97777; background:#FBEAEA; }
+  .why { background:#FFF6E9; border-left:4px solid #E0A93A; border-radius:8px; padding:10px 14px; margin-top:4px; margin-bottom:16px; font-size:15px; display:none; }
+  .why.show { display:block; }
+  #status { font-size:16px; margin-bottom:12px; min-height:22px; color:#6B6570; }
+  button { background:#7C5CBF; color:white; border:none; border-radius:999px; padding:13px 24px; font-size:16px; font-weight:600; cursor:pointer; margin-top:8px; }
+  #doneMsg { display:none; font-size:18px; }
+</style>
+</head>
+<body>
+<h1>Polite Requests &amp; Closings</h1>
+<div class="sub">Spanish Lesson 7 — match each Spanish phrase to its meaning</div>
+<div id="status">Tap a Spanish phrase, then its English match.</div>
+<div class="grid" id="grid"></div>
+<div class="why" id="whyBox"></div>
+<div id="doneMsg"><p>All seven matched: please/thank you, excuse me, you're welcome, see you later, take care, no problem, and have a good day. That's the full polite-close set for ending any interaction warmly.</p></div>
+
+<script>
+function progress(item, correct){ if(!window.LearnProgress) return; if(correct===undefined) window.LearnProgress.markSeen('spanish',item); else window.LearnProgress.recordAttempt('spanish',item,correct); }
+
+const PAIRS = [
+  { es:"Por favor", en:"Please", item:"por_favor" },
+  { es:"Con permiso", en:"Excuse me (passing by)", item:"con_permiso" },
+  { es:"De nada", en:"You're welcome", item:"de_nada" },
+  { es:"Hasta luego", en:"See you later", item:"hasta_luego" },
+  { es:"Cuídese", en:"Take care", item:"cuidese" },
+  { es:"No hay problema", en:"No problem", item:"no_hay_problema" },
+  { es:"Que tenga un buen día", en:"Have a good day", item:"buen_dia" }
+];
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+let cards = [];
+PAIRS.forEach((p,i) => {
+  cards.push({ id:'es'+i, text:p.es, pair:i, lang:'es' });
+  cards.push({ id:'en'+i, text:p.en, pair:i, lang:'en' });
+});
+cards = shuffle(cards);
+
+let firstPick = null;
+let matchedCount = 0;
+
+function render(){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = cards.map(c =>
+    `<div class="card" id="${c.id}" onclick="pick('${c.id}')">${c.text}</div>`).join('');
+}
+function pick(id){
+  const card = document.getElementById(id);
+  if (card.classList.contains('matched')) return;
+  if (!firstPick){
+    firstPick = cards.find(c => c.id === id);
+    card.classList.add('selected');
+    return;
+  }
+  if (firstPick.id === id) return;
+  const second = cards.find(c => c.id === id);
+  const why = document.getElementById('whyBox');
+  if (firstPick.pair === second.pair && firstPick.lang !== second.lang){
+    document.getElementById(firstPick.id).classList.remove('selected');
+    document.getElementById(firstPick.id).classList.add('matched');
+    card.classList.add('matched');
+    document.getElementById('status').textContent = "Matched.";
+    why.classList.remove('show');
+    progress(PAIRS[firstPick.pair].item, true);
+    matchedCount++;
+    firstPick = null;
+    if (matchedCount === PAIRS.length){
+      setTimeout(() => {
+        document.getElementById('grid').style.display = 'none';
+        document.getElementById('status').style.display = 'none';
+        document.getElementById('doneMsg').style.display = 'block';
+      }, 500);
+    }
+  } else {
+    card.classList.add('wrong');
+    document.getElementById(firstPick.id).classList.add('wrong');
+    document.getElementById('status').textContent = "Not a match.";
+    const missedItem = firstPick.lang === 'es' ? PAIRS[firstPick.pair] : PAIRS[second.pair];
+    why.textContent = `"${PAIRS[firstPick.pair].es}" actually means "${PAIRS[firstPick.pair].en}" — not that.`;
+    why.classList.add('show');
+    progress(missedItem.item, false);
+    const fId = firstPick.id;
+    setTimeout(() => {
+      document.getElementById(fId).classList.remove('selected','wrong');
+      card.classList.remove('wrong');
+      document.getElementById('status').textContent = "Tap a Spanish phrase, then its English match.";
+      why.classList.remove('show');
+    }, 1400);
+    firstPick = null;
+  }
+}
+render();
+</script>
+</body>
+</html>

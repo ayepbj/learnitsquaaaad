@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Spanish Lesson 4 — Asking for Help &amp; Clarification</title>
+<style>
+  * { box-sizing: border-box; }
+  body { background:#FAF6EF; font-family:-apple-system,'Segoe UI',Verdana,sans-serif; color:#2A2630; margin:0; padding:24px; max-width:680px; margin:0 auto; line-height:1.5; }
+  h1 { font-size:26px; color:#5B3E96; margin-bottom:4px; }
+  .sub { color:#6B6570; font-size:16px; margin-bottom:28px; }
+  .panel { background:#fff; border:3px solid #D9CCF2; border-radius:18px; padding:20px; margin-bottom:20px; display:none; }
+  .panel.active { display:block; }
+  .scene { font-size:17px; color:#6B6570; margin-bottom:10px; font-style:italic; }
+  .them { background:#F3EEFC; border-radius:14px; padding:14px 16px; font-size:19px; margin-bottom:14px; }
+  .tap-row { display:flex; flex-direction:column; gap:10px; margin-top:10px; }
+  .tap-card { background:white; border:3px solid #D9CCF2; border-radius:14px; padding:14px 16px; font-size:17px; cursor:pointer; text-align:left; }
+  .tap-card.correct { border-color:#4CAF8E; background:#EAF8F2; }
+  .tap-card.wrong { border-color:#D97777; background:#FBEAEA; }
+  .why { background:#FFF6E9; border-left:4px solid #E0A93A; border-radius:8px; padding:10px 14px; margin-top:12px; font-size:15px; display:none; }
+  .why.show { display:block; }
+  button { background:#7C5CBF; color:white; border:none; border-radius:999px; padding:13px 24px; font-size:16px; font-weight:600; cursor:pointer; margin-top:14px; }
+  .progress { display:flex; gap:8px; margin-bottom:20px; }
+  .dot { width:14px; height:14px; border-radius:50%; background:#E3DAF4; }
+  .dot.done { background:#7C5CBF; }
+  #result { font-size:16px; margin-top:8px; min-height:22px; }
+</style>
+</head>
+<body>
+<h1>Asking for Help &amp; Clarification</h1>
+<div class="sub">Spanish Lesson 4 — real situations where you'd actually need these phrases</div>
+<div class="progress" id="progress"></div>
+<div id="quiz"></div>
+
+<script>
+function progress(item, correct){ if(!window.LearnProgress) return; if(correct===undefined) window.LearnProgress.markSeen('spanish',item); else window.LearnProgress.recordAttempt('spanish',item,correct); }
+
+const SCENES = [
+  { scene:"Someone just spoke fast and you caught maybe half of it.", them:"\u2014",
+    opts:[
+      { es:"¿Puede repetir, por favor?", en:"Can you repeat that, please?", correct:true, item:"puede_repetir", why:"This directly asks for a repeat \u2014 exactly the gap you have." },
+      { es:"¿Qué significa eso?", en:"What does that mean?", correct:false, why:"That's for when you understood the words but not the meaning \u2014 here you missed the words themselves." },
+      { es:"No sé.", en:"I don't know.", correct:false, why:"That answers a question you were asked, not a request to repeat something." } ] },
+  { scene:"They repeated it, but still too fast to follow.", them:"\u2014",
+    opts:[
+      { es:"¿Puede hablar más despacio?", en:"Can you speak more slowly?", correct:true, item:"mas_despacio", why:"This asks for the actual fix \u2014 slower, not just repeated." },
+      { es:"¿Puede repetir, por favor?", en:"Can you repeat that, please?", correct:false, why:"You already tried that \u2014 repeating at the same speed won't help." },
+      { es:"Mucho gusto.", en:"Nice to meet you.", correct:false, why:"That's a greeting \u2014 doesn't address the problem at all." } ] },
+  { scene:"They used a word you don't recognize at all.", them:"\u2014",
+    opts:[
+      { es:"¿Qué significa \u201c___\u201d?", en:"What does \"___\" mean?", correct:true, item:"que_significa", why:"This asks for the meaning of a specific word \u2014 exactly what you need." },
+      { es:"¿Puede hablar más despacio?", en:"Can you speak more slowly?", correct:false, why:"Speed isn't the issue here \u2014 you understood the pace, just not that one word." },
+      { es:"No entiendo nada.", en:"I don't understand anything.", correct:false, why:"That overstates it and gives them nothing to work with \u2014 name the actual word instead." } ] },
+  { scene:"You genuinely followed none of it and need to reset the whole exchange.", them:"\u2014",
+    opts:[
+      { es:"Lo siento, no entiendo. ¿Puede explicarlo de otra manera?", en:"Sorry, I don't understand. Can you explain it a different way?", correct:true, item:"explicar_otra_manera", why:"This is the honest full reset \u2014 names the problem and asks for a different approach, not just a repeat." },
+      { es:"¿Qué significa \u201c___\u201d?", en:"What does \"___\" mean?", correct:false, why:"That's for one specific word \u2014 won't help when the whole thing didn't land." },
+      { es:"Está bien, gracias.", en:"It's fine, thanks.", correct:false, why:"This would end the conversation as if you understood \u2014 risky if you actually didn't." } ] }
+];
+
+let i = 0;
+function render(){
+  const quiz = document.getElementById('quiz');
+  const total = SCENES.length;
+  const prog = document.getElementById('progress');
+  prog.innerHTML = '';
+  for (let k=0;k<total;k++){ const d=document.createElement('div'); d.className='dot'+(k<i?' done':''); prog.appendChild(d); }
+
+  if (i >= total){
+    quiz.innerHTML = `<div class="panel active"><p class="scene">All four levels of "I'm lost" covered \u2014 repeat, slow down, define a word, or full reset. Pick the one that actually matches how lost you are; don't default to the same phrase every time.</p></div>`;
+    return;
+  }
+  const s = SCENES[i];
+  const opts = s.opts.map((o,oi) => `<div class="tap-card" data-i="${oi}" onclick="pick(${oi})">${o.es}<br><span style="font-size:13px;color:#6B6570;">${o.en}</span></div>`).join('');
+  quiz.innerHTML = `<div class="panel active">
+    <div class="scene">${s.scene}</div>
+    <div class="tap-row" id="tapRow">${opts}</div>
+    <div id="result"></div>
+    <div class="why" id="whyBox"></div>
+    <button id="continueBtn" style="display:none" onclick="advance()">Continue →</button>
+  </div>`;
+}
+function pick(oi){
+  const s = SCENES[i];
+  const o = s.opts[oi];
+  document.querySelectorAll('.tap-card').forEach(c=>c.onclick=null);
+  document.querySelector(`.tap-card[data-i="${oi}"]`).classList.add(o.correct?'correct':'wrong');
+  document.getElementById('result').textContent = o.correct ? "That's the right level of fix for this situation." : "Wrong tool for this situation.";
+  const why = document.getElementById('whyBox');
+  why.textContent = o.why;
+  why.classList.add('show');
+  progress(o.item || 'clarification_check', o.correct);
+  if (o.correct){
+    document.getElementById('continueBtn').style.display = 'inline-block';
+  } else {
+    setTimeout(() => {
+      document.querySelectorAll('.tap-card').forEach((c,ci) => { c.onclick = () => pick(ci); c.classList.remove('wrong'); });
+      document.getElementById('result').textContent = '';
+      why.classList.remove('show');
+    }, 2000);
+  }
+}
+function advance(){ i++; render(); }
+render();
+</script>
+</body>
+</html>

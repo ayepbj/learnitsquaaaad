@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Spanish Lesson 8 — Mixed Review</title>
+<style>
+  * { box-sizing: border-box; }
+  body { background:#FAF6EF; font-family:-apple-system,'Segoe UI',Verdana,sans-serif; color:#2A2630; margin:0; padding:24px; max-width:680px; margin:0 auto; line-height:1.5; }
+  h1 { font-size:26px; color:#5B3E96; margin-bottom:4px; }
+  .sub { color:#6B6570; font-size:16px; margin-bottom:28px; }
+  .panel { background:#fff; border:3px solid #D9CCF2; border-radius:18px; padding:20px; margin-bottom:20px; display:none; }
+  .panel.active { display:block; }
+  .prompt { font-size:18px; margin-bottom:16px; }
+  .tag { display:inline-block; background:#F3EEFC; color:#5B3E96; border-radius:999px; padding:3px 10px; font-size:12px; font-weight:700; margin-bottom:10px; }
+  .tap-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+  .tap-card { background:white; border:3px solid #D9CCF2; border-radius:14px; padding:14px 18px; font-size:17px; cursor:pointer; min-width:140px; text-align:left; }
+  .tap-card.correct { border-color:#4CAF8E; background:#EAF8F2; }
+  .tap-card.wrong { border-color:#D97777; background:#FBEAEA; }
+  .why { background:#FFF6E9; border-left:4px solid #E0A93A; border-radius:8px; padding:10px 14px; margin-top:12px; font-size:15px; display:none; }
+  .why.show { display:block; }
+  button { background:#7C5CBF; color:white; border:none; border-radius:999px; padding:13px 24px; font-size:16px; font-weight:600; cursor:pointer; margin-top:14px; }
+  .progress { display:flex; gap:8px; margin-bottom:20px; }
+  .dot { width:14px; height:14px; border-radius:50%; background:#E3DAF4; }
+  .dot.done { background:#7C5CBF; }
+  .dot.miss { background:#D97777; }
+  #result { font-size:16px; margin-top:8px; min-height:22px; }
+  .score-line { font-size:20px; font-weight:700; color:#5B3E96; margin-bottom:10px; }
+</style>
+</head>
+<body>
+<h1>Mixed Review</h1>
+<div class="sub">Spanish Lesson 8 — a speed round pulling from everything so far. Skip around the chapter and come back to this any time.</div>
+<div class="progress" id="progress"></div>
+<div id="quiz"></div>
+
+<script>
+function progress(item, correct){ if(!window.LearnProgress) return; if(correct===undefined) window.LearnProgress.markSeen('spanish',item); else window.LearnProgress.recordAttempt('spanish',item,correct); }
+
+const Q = [
+  { from:"Lesson 1", q:"Which fits a first professional meeting?", opts:[["¿Cómo está usted?",true,"como_esta_usted"],["¿Qué tal?",false,null]], why:{t:"\"Usted\" form is the formal register for a first meeting.", f:"Too casual for someone you're meeting professionally for the first time."} },
+  { from:"Lesson 2", q:"\"¿A qué te dedicas?\" is asking about your:", opts:[["Job",true,"trabajo_en"],["Name",false,null]], why:{t:"\"Dedicarse a\" is specifically about what you do for work.", f:"That would be \"¿Cómo te llamas?\" instead."} },
+  { from:"Lesson 3", q:"Which is 20?", opts:[["Veinte",true,"num_20"],["Doce",false,null]], why:{t:"Veinte = 20.", f:"Doce = 12, not 20."} },
+  { from:"Lesson 4", q:"You understood the words but not the meaning. Say:", opts:[["¿Qué significa eso?",true,"que_significa"],["¿Puede hablar más despacio?",false,null]], why:{t:"This targets meaning specifically, which is the actual gap here.", f:"That's for a speed problem, not a meaning problem."} },
+  { from:"Lesson 5", q:"\"Reunámonos a las tres\" means meet at:", opts:[["3 o'clock",true,"reunirnos_tres"],["2 o'clock",false,null]], why:{t:"\"Tres\" = three.", f:"That would be \"dos.\""} },
+  { from:"Lesson 6", q:"Someone asks if something's confidential. You say:", opts:[["Sí, todo es confidencial.",true,"es_confidencial"],["Depende del día.",false,null]], why:{t:"Direct, trust-building answer to exactly what was asked.", f:"Vague and conditional — undermines trust in an outreach setting."} },
+  { from:"Lesson 7", q:"\"De nada\" means:", opts:[["You're welcome",true,"de_nada"],["Excuse me",false,null]], why:{t:"\"De nada\" is the standard reply to \"thank you.\"", f:"\"Excuse me\" (passing by) is \"con permiso.\""} },
+  { from:"Lesson 2", q:"Closing a conversation that's gone well, you'd say:", opts:[["Nos vemos. ¡Que tengas un buen día!",true,"nos_vemos"],["¿Cómo te llamas?",false,null]], why:{t:"Confirms and closes warmly — matches a conversation that's wrapping up.", f:"That would restart introductions on a conversation that's already finished."} },
+  { from:"Lesson 6", q:"Handing over materials at the end, you'd say:", opts:[["Aquí tiene. Si necesita algo más, estamos aquí.",true,"aqui_tiene_mas"],["¿En qué puedo ayudarle?",false,null]], why:{t:"The right close for handing something over and leaving the door open.", f:"That's an opener, not a close — right phrase, wrong moment."} },
+  { from:"Lesson 7", q:"\"Cuídese\" means:", opts:[["Take care",true,"cuidese"],["No problem",false,null]], why:{t:"\"Cuídese\" = take care.", f:"\"No problem\" is \"no hay problema.\""} }
+];
+
+let i = 0;
+let correctCount = 0;
+let results = [];
+
+function render(){
+  const quiz = document.getElementById('quiz');
+  const total = Q.length;
+  const prog = document.getElementById('progress');
+  prog.innerHTML = '';
+  for (let k=0;k<total;k++){
+    const cls = k < results.length ? (results[k] ? ' done' : ' miss') : '';
+    const d=document.createElement('div'); d.className='dot'+cls; prog.appendChild(d);
+  }
+
+  if (i >= total){
+    quiz.innerHTML = `<div class="panel active">
+      <div class="score-line">${correctCount} / ${total} correct</div>
+      <p class="prompt">That's a full sweep across greetings, origin/occupation, numbers, clarification, scheduling, outreach phrases, and closings. Anything that tripped you up is worth a quick revisit on its own lesson — no need to redo the whole chapter.</p>
+    </div>`;
+    return;
+  }
+  const item = Q[i];
+  const opts = item.opts.map((o,oi) => `<div class="tap-card" data-i="${oi}" onclick="pick(${oi})">${o[0]}</div>`).join('');
+  quiz.innerHTML = `<div class="panel active">
+    <div class="tag">${item.from}</div>
+    <p class="prompt">${item.q}</p>
+    <div class="tap-row" id="tapRow">${opts}</div>
+    <div id="result"></div>
+    <div class="why" id="whyBox"></div>
+    <button id="continueBtn" style="display:none" onclick="advance()">Next →</button>
+  </div>`;
+}
+function pick(oi){
+  const item = Q[i];
+  const o = item.opts[oi];
+  document.querySelectorAll('.tap-card').forEach(c=>c.onclick=null);
+  document.querySelector(`.tap-card[data-i="${oi}"]`).classList.add(o[1]?'correct':'wrong');
+  document.getElementById('result').textContent = o[1] ? "Correct." : "Not quite.";
+  const why = document.getElementById('whyBox');
+  why.textContent = o[1] ? item.why.t : item.why.f;
+  why.classList.add('show');
+  if (o[2]) progress(o[2], o[1]);
+  if (o[1]) correctCount++;
+  results.push(o[1]);
+  document.getElementById('continueBtn').style.display = 'inline-block';
+  render_progress_only();
+}
+function render_progress_only(){
+  const prog = document.getElementById('progress');
+  prog.innerHTML = '';
+  for (let k=0;k<Q.length;k++){
+    const cls = k < results.length ? (results[k] ? ' done' : ' miss') : '';
+    const d=document.createElement('div'); d.className='dot'+cls; prog.appendChild(d);
+  }
+}
+function advance(){ i++; render(); }
+render();
+</script>
+</body>
+</html>

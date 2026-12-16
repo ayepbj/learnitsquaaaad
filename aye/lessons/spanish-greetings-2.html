@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Spanish Lesson 2 — Name, Origin & Occupation</title>
+<style>
+  * { box-sizing: border-box; }
+  body { background:#FAF6EF; font-family:-apple-system,'Segoe UI',Verdana,sans-serif; color:#2A2630; margin:0; padding:24px; max-width:680px; margin:0 auto; line-height:1.5; }
+  h1 { font-size:26px; color:#5B3E96; margin-bottom:4px; }
+  .sub { color:#6B6570; font-size:16px; margin-bottom:28px; }
+  .panel { background:#fff; border:3px solid #D9CCF2; border-radius:18px; padding:20px; margin-bottom:20px; display:none; }
+  .panel.active { display:block; }
+  .prompt { font-size:18px; margin-bottom:16px; }
+  .line { background:#F3EEFC; border-radius:14px; padding:14px 16px; margin:10px 0; font-size:19px; }
+  .es { color:#5B3E96; font-weight:700; }
+  .en { color:#2A2630; font-size:15px; margin-top:4px; }
+  .why { background:#FFF6E9; border-left:4px solid #E0A93A; border-radius:8px; padding:10px 14px; margin-top:10px; font-size:15px; display:none; }
+  .why.show { display:block; }
+  button { background:#7C5CBF; color:white; border:none; border-radius:999px; padding:13px 24px; font-size:16px; font-weight:600; cursor:pointer; margin-top:8px; }
+  button.ghost { background:white; color:#7C5CBF; border:3px solid #7C5CBF; }
+  .progress { display:flex; gap:8px; margin-bottom:20px; }
+  .dot { width:14px; height:14px; border-radius:50%; background:#E3DAF4; }
+  .dot.done { background:#7C5CBF; }
+  .tap-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .tap-card { background:white; border:3px solid #D9CCF2; border-radius:14px; padding:14px 18px; font-size:18px; cursor:pointer; text-align:left; }
+  .tap-card.correct { border-color:#4CAF8E; background:#EAF8F2; }
+  .tap-card.wrong { border-color:#D97777; background:#FBEAEA; }
+  #result { font-size:16px; margin-top:10px; min-height:22px; }
+</style>
+</head>
+<body>
+<h1>Name, Origin & Occupation</h1>
+<div class="sub">Spanish Lesson 2 — a full conversation opener, back and forth</div>
+<div class="progress" id="progress"></div>
+<div id="quiz"></div>
+
+<script>
+function progress(item, correct){ if(!window.LearnProgress) return; if(correct===undefined) window.LearnProgress.markSeen('spanish',item); else window.LearnProgress.recordAttempt('spanish',item,correct); }
+
+// This is a simulated back-and-forth: at each step, someone says a line,
+// you tap the Spanish response that actually answers it. Wrong picks always
+// explain why, right picks move the conversation forward.
+const STEPS = [
+  { them: "¿Cómo te llamas?", themEn: "What's your name?",
+    options: [
+      { es:"Me llamo [nombre].", en:"My name is [name].", correct:true, item:"me_llamo_recall", why:"\"Me llamo\" directly answers \"¿Cómo te llamas?\" — same verb, reflected back." },
+      { es:"Soy de Carolina del Norte.", en:"I'm from North Carolina.", correct:false, why:"This answers \"where are you from,\" not \"what's your name\" — save it for the next question." },
+      { es:"Trabajo en salud comunitaria.", en:"I work in community health.", correct:false, why:"This is an occupation answer — comes later in the conversation." } ] },
+  { them: "¿De dónde eres?", themEn: "Where are you from?",
+    options: [
+      { es:"Soy de [lugar].", en:"I'm from [place].", correct:true, item:"soy_de", why:"\"Soy de\" + place is the direct template for stating where you're from." },
+      { es:"Tengo treinta años.", en:"I'm thirty years old.", correct:false, why:"That answers an age question, not an origin question." },
+      { es:"Me llamo [nombre].", en:"My name is [name].", correct:false, why:"Already covered — this conversation moved on to origin." } ] },
+  { them: "¿A qué te dedicas?", themEn: "What do you do (for work)?",
+    options: [
+      { es:"Trabajo en [campo / organización].", en:"I work in [field/organization].", correct:true, item:"trabajo_en", why:"\"A qué te dedicas\" is specifically asking about work — \"trabajo en\" is the direct match." },
+      { es:"Vivo en Carolina del Norte.", en:"I live in North Carolina.", correct:false, why:"This is a \"where do you live\" answer, close to origin but not occupation." },
+      { es:"Mucho gusto.", en:"Nice to meet you.", correct:false, why:"That's a greeting, not an answer to a question about your job." } ] },
+  { them: "Encantado/a de conocerte. ¿Nos vemos la próxima semana?", themEn: "Great to meet you. See you next week?",
+    options: [
+      { es:"Sí, nos vemos. ¡Que tengas un buen día!", en:"Yes, see you then. Have a good day!", correct:true, item:"nos_vemos", why:"This closes the loop — confirms the plan and ends warmly, matching the tone they opened with." },
+      { es:"¿Cómo te llamas?", en:"What's your name?", correct:false, why:"You already did introductions — looping back here would be a conversational reset, not a close." },
+      { es:"No entiendo.", en:"I don't understand.", correct:false, why:"Save this phrase for when you're actually confused — it derails a conversation that's going fine." } ] }
+];
+
+let step = 0;
+function render(){
+  const quiz = document.getElementById('quiz');
+  quiz.innerHTML = '';
+  const total = STEPS.length;
+  const prog = document.getElementById('progress');
+  prog.innerHTML = '';
+  for (let i=0;i<total;i++){ const d=document.createElement('div'); d.className='dot'+(i<step?' done':''); prog.appendChild(d); }
+
+  if (step >= total){
+    quiz.innerHTML = `<div class="panel active"><p class="prompt">Full conversation done — name, origin, occupation, and a natural close. That's enough to carry an entire first meeting.</p></div>`;
+    return;
+  }
+  const s = STEPS[step];
+  const opts = s.options.map((o,i) =>
+    `<div class="tap-card" data-i="${i}" onclick="pick(${i})">${o.es}</div>`).join('');
+  quiz.innerHTML = `<div class="panel active">
+    <p class="prompt">They say: <b>"${s.them}"</b><br><span style="font-size:14px;color:#6B6570;">(${s.themEn})</span></p>
+    <div class="tap-row" id="tapRow">${opts}</div>
+    <div id="result"></div>
+    <div class="why" id="whyBox"></div>
+    <button id="continueBtn" style="display:none" onclick="advance()">Continue →</button>
+  </div>`;
+}
+function pick(i){
+  const s = STEPS[step];
+  const o = s.options[i];
+  document.querySelectorAll('.tap-card').forEach(c=>c.onclick=null);
+  const card = document.querySelector(`.tap-card[data-i="${i}"]`);
+  card.classList.add(o.correct ? 'correct' : 'wrong');
+  document.getElementById('result').textContent = o.correct ? "That answers it." : "Not quite the right answer to that question.";
+  const why = document.getElementById('whyBox');
+  why.textContent = o.why;
+  why.classList.add('show');
+  if (o.item) progress(o.item, o.correct);
+  if (o.correct){
+    document.getElementById('continueBtn').style.display = 'inline-block';
+  } else {
+    setTimeout(() => {
+      document.querySelectorAll('.tap-card').forEach((c,ci) => { c.onclick = () => pick(ci); c.classList.remove('wrong'); });
+      document.getElementById('result').textContent = '';
+      why.classList.remove('show');
+    }, 1800);
+  }
+}
+function advance(){ step++; render(); }
+render();
+</script>
+</body>
+</html>

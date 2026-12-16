@@ -1,0 +1,61 @@
+{
+  "learner": "aye",
+  "pages": [
+    {
+      "title": "Greetings & Introductions",
+      "subject": "spanish",
+      "style": "reading",
+      "file": "lessons/spanish-greetings-1.html",
+      "items": ["spanish:hola_que_tal", "spanish:como_estas", "spanish:buenos_dias", "spanish:como_esta_usted", "spanish:mucho_gusto", "spanish:y_usted", "spanish:formal_greeting_check"]
+    },
+    {
+      "title": "Name, Origin & Occupation",
+      "subject": "spanish",
+      "style": "conversation-sim",
+      "file": "lessons/spanish-greetings-2.html",
+      "items": ["spanish:me_llamo_recall", "spanish:soy_de", "spanish:trabajo_en", "spanish:nos_vemos"]
+    },
+    {
+      "title": "Numbers & Contact Info",
+      "subject": "spanish",
+      "style": "build-the-number",
+      "file": "lessons/spanish-greetings-3.html",
+      "items": ["spanish:num_15", "spanish:num_20", "spanish:num_35", "spanish:area_code", "spanish:pedir_numero"]
+    },
+    {
+      "title": "Asking for Help & Clarification",
+      "subject": "spanish",
+      "style": "scenario-tap",
+      "file": "lessons/spanish-greetings-4.html",
+      "items": ["spanish:puede_repetir", "spanish:mas_despacio", "spanish:que_significa", "spanish:explicar_otra_manera"]
+    },
+    {
+      "title": "Days & Scheduling",
+      "subject": "spanish",
+      "style": "build-the-sentence",
+      "file": "lessons/spanish-greetings-5.html",
+      "items": ["spanish:nos_vemos_martes", "spanish:libre_miercoles", "spanish:reunirnos_tres", "spanish:que_dia_mejor", "spanish:confirmo_proxima"]
+    },
+    {
+      "title": "Offering Help & Resources",
+      "subject": "spanish",
+      "style": "scenario-tap",
+      "file": "lessons/spanish-greetings-6.html",
+      "items": ["spanish:en_que_ayudar", "spanish:tenemos_info", "spanish:es_confidencial", "spanish:aqui_tiene_mas"]
+    },
+    {
+      "title": "Polite Requests & Closings",
+      "subject": "spanish",
+      "style": "match",
+      "file": "lessons/spanish-greetings-7.html",
+      "items": ["spanish:por_favor", "spanish:con_permiso", "spanish:de_nada", "spanish:hasta_luego", "spanish:cuidese", "spanish:no_hay_problema", "spanish:buen_dia"]
+    },
+    {
+      "title": "Mixed Review",
+      "subject": "spanish",
+      "style": "mixed-review",
+      "file": "lessons/spanish-greetings-8.html",
+      "items": ["spanish:como_esta_usted", "spanish:trabajo_en", "spanish:num_20", "spanish:que_significa", "spanish:reunirnos_tres", "spanish:es_confidencial", "spanish:de_nada", "spanish:nos_vemos", "spanish:aqui_tiene_mas", "spanish:cuidese"]
+    }
+  ]
+}

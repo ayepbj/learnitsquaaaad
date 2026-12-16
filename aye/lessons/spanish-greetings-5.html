@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Spanish Lesson 5 — Days &amp; Scheduling</title>
+<style>
+  * { box-sizing: border-box; }
+  body { background:#FAF6EF; font-family:-apple-system,'Segoe UI',Verdana,sans-serif; color:#2A2630; margin:0; padding:24px; max-width:680px; margin:0 auto; line-height:1.5; }
+  h1 { font-size:26px; color:#5B3E96; margin-bottom:4px; }
+  .sub { color:#6B6570; font-size:16px; margin-bottom:28px; }
+  .panel { background:#fff; border:3px solid #D9CCF2; border-radius:18px; padding:20px; margin-bottom:20px; display:none; }
+  .panel.active { display:block; }
+  .prompt { font-size:18px; margin-bottom:14px; }
+  .en-target { color:#6B6570; font-size:15px; margin-bottom:14px; }
+  .build-row { min-height:52px; border:3px dashed #D9CCF2; border-radius:14px; padding:10px; display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .chip { background:#7C5CBF; color:white; border-radius:999px; padding:8px 14px; font-size:16px; cursor:pointer; }
+  .bank { display:flex; flex-wrap:wrap; gap:10px; }
+  .word-card { background:white; border:3px solid #D9CCF2; border-radius:14px; padding:12px 16px; font-size:17px; cursor:pointer; }
+  .word-card.used { opacity:.3; pointer-events:none; }
+  button { background:#7C5CBF; color:white; border:none; border-radius:999px; padding:13px 24px; font-size:16px; font-weight:600; cursor:pointer; margin-top:14px; margin-right:8px; }
+  button.ghost { background:white; color:#7C5CBF; border:3px solid #7C5CBF; }
+  .progress { display:flex; gap:8px; margin-bottom:20px; }
+  .dot { width:14px; height:14px; border-radius:50%; background:#E3DAF4; }
+  .dot.done { background:#7C5CBF; }
+  .why { background:#FFF6E9; border-left:4px solid #E0A93A; border-radius:8px; padding:10px 14px; margin-top:12px; font-size:15px; display:none; }
+  .why.show { display:block; }
+  #result { font-size:16px; margin-top:8px; min-height:22px; }
+</style>
+</head>
+<body>
+<h1>Days &amp; Scheduling</h1>
+<div class="sub">Spanish Lesson 5 — tap the words in order to build each sentence yourself</div>
+<div class="progress" id="progress"></div>
+<div id="quiz"></div>
+
+<script>
+function progress(item, correct){ if(!window.LearnProgress) return; if(correct===undefined) window.LearnProgress.markSeen('spanish',item); else window.LearnProgress.recordAttempt('spanish',item,correct); }
+
+const ROUNDS = [
+  { en:"See you on Tuesday.", item:"nos_vemos_martes", words:["Nos","vemos","el","martes","jueves"], answer:["Nos","vemos","el","martes"], why:{ jueves:"That's Thursday \u2014 wrong day for this sentence." } },
+  { en:"Are you free Wednesday afternoon?", item:"libre_miercoles", words:["¿Estás","libre","el","miércoles","por","la","tarde","mañana","?"], answer:["¿Estás","libre","el","miércoles","por","la","tarde","?"], why:{ mañana:"\"Mañana\" means morning/tomorrow \u2014 this sentence calls for \"tarde\" (afternoon)." } },
+  { en:"Let's meet at 3 o'clock.", item:"reunirnos_tres", words:["Reunámonos","a","las","tres","dos"], answer:["Reunámonos","a","las","tres"], why:{ dos:"That would make it 2 o'clock, not 3." } },
+  { en:"What day works best for you?", item:"que_dia_mejor", words:["¿Qué","día","te","queda","mejor","?","peor"], answer:["¿Qué","día","te","queda","mejor","?"], why:{ peor:"\"Peor\" means worse \u2014 opposite of what this sentence is asking." } },
+  { en:"I'll confirm next week.", item:"confirmo_proxima", words:["Confirmo","la","próxima","semana","pasada"], answer:["Confirmo","la","próxima","semana"], why:{ pasada:"\"Pasada\" means last/past \u2014 this sentence is about the upcoming week." } }
+];
+
+let round = 0;
+let built = [];
+let bank = [];
+
+function render(){
+  const quiz = document.getElementById('quiz');
+  const total = ROUNDS.length;
+  const prog = document.getElementById('progress');
+  prog.innerHTML = '';
+  for (let i=0;i<total;i++){ const d=document.createElement('div'); d.className='dot'+(i<round?' done':''); prog.appendChild(d); }
+
+  if (round >= total){
+    quiz.innerHTML = `<div class="panel active"><p class="prompt">Five full scheduling sentences built from scratch \u2014 days, times, confirming, and asking what works. That's enough to actually set up a meeting.</p></div>`;
+    return;
+  }
+  const r = ROUNDS[round];
+  built = [];
+  bank = shuffle([...r.words]);
+  quiz.innerHTML = `<div class="panel active">
+    <p class="prompt">Build: </p>
+    <div class="en-target">"${r.en}"</div>
+    <div class="build-row" id="buildRow"></div>
+    <div class="bank" id="bank"></div>
+    <div id="result"></div>
+    <div class="why" id="whyBox"></div>
+    <div>
+      <button class="ghost" onclick="clearBuilt()">Clear</button>
+      <button id="continueBtn" style="display:none" onclick="advance()">Continue →</button>
+    </div>
+  </div>`;
+  renderBank(); renderBuilt();
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function renderBank(){
+  document.getElementById('bank').innerHTML = bank.map((w,i) => `<div class="word-card" data-w="${w}" onclick="tapWord(${i})">${w}</div>`).join('');
+}
+function renderBuilt(){
+  document.getElementById('buildRow').innerHTML = built.map((w,i) => `<div class="chip" onclick="undo(${i})">${w}</div>`).join('');
+}
+function tapWord(i){
+  const r = ROUNDS[round];
+  const w = bank[i];
+  built.push(w);
+  renderBuilt();
+  document.querySelectorAll('.word-card')[i].classList.add('used');
+  const target = r.answer;
+  const correctSoFar = target.slice(0, built.length).every((tw,ti) => tw === built[ti]);
+  if (!correctSoFar){
+    document.getElementById('result').textContent = "That word doesn't fit there.";
+    const why = document.getElementById('whyBox');
+    why.textContent = r.why[w] || "Try removing it and pick a different word.";
+    why.classList.add('show');
+    progress(r.item, false);
+    setTimeout(() => { built.pop(); renderBuilt(); document.querySelectorAll('.word-card')[i].classList.remove('used'); document.getElementById('result').textContent=''; why.classList.remove('show'); }, 1800);
+    return;
+  }
+  if (built.length === target.length){
+    document.getElementById('result').textContent = "Built correctly.";
+    document.getElementById('whyBox').classList.remove('show');
+    progress(r.item, true);
+    document.getElementById('continueBtn').style.display = 'inline-block';
+  }
+}
+function undo(i){
+  const w = built[i];
+  built.splice(i,1);
+  renderBuilt();
+  const card = Array.from(document.querySelectorAll('.word-card')).find(c => c.dataset.w === w && c.classList.contains('used'));
+  if (card) card.classList.remove('used');
+}
+function clearBuilt(){
+  built = [];
+  renderBuilt();
+  document.querySelectorAll('.word-card').forEach(c => c.classList.remove('used'));
+  document.getElementById('result').textContent = '';
+  document.getElementById('whyBox').classList.remove('show');
+}
+function advance(){ round++; render(); }
+render();
+</script>
+</body>
+</html>

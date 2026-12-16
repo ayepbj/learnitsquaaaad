@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Spanish Lesson 6 — Offering Help &amp; Resources</title>
+<style>
+  * { box-sizing: border-box; }
+  body { background:#FAF6EF; font-family:-apple-system,'Segoe UI',Verdana,sans-serif; color:#2A2630; margin:0; padding:24px; max-width:680px; margin:0 auto; line-height:1.5; }
+  h1 { font-size:26px; color:#5B3E96; margin-bottom:4px; }
+  .sub { color:#6B6570; font-size:16px; margin-bottom:28px; }
+  .panel { background:#fff; border:3px solid #D9CCF2; border-radius:18px; padding:20px; margin-bottom:20px; display:none; }
+  .panel.active { display:block; }
+  .scene { font-size:17px; color:#6B6570; margin-bottom:10px; font-style:italic; }
+  .tap-row { display:flex; flex-direction:column; gap:10px; margin-top:10px; }
+  .tap-card { background:white; border:3px solid #D9CCF2; border-radius:14px; padding:14px 16px; font-size:17px; cursor:pointer; text-align:left; }
+  .tap-card.correct { border-color:#4CAF8E; background:#EAF8F2; }
+  .tap-card.wrong { border-color:#D97777; background:#FBEAEA; }
+  .why { background:#FFF6E9; border-left:4px solid #E0A93A; border-radius:8px; padding:10px 14px; margin-top:12px; font-size:15px; display:none; }
+  .why.show { display:block; }
+  button { background:#7C5CBF; color:white; border:none; border-radius:999px; padding:13px 24px; font-size:16px; font-weight:600; cursor:pointer; margin-top:14px; }
+  .progress { display:flex; gap:8px; margin-bottom:20px; }
+  .dot { width:14px; height:14px; border-radius:50%; background:#E3DAF4; }
+  .dot.done { background:#7C5CBF; }
+  #result { font-size:16px; margin-top:8px; min-height:22px; }
+</style>
+</head>
+<body>
+<h1>Offering Help &amp; Resources</h1>
+<div class="sub">Spanish Lesson 6 — the phrases built specifically for outreach work</div>
+<div class="progress" id="progress"></div>
+<div id="quiz"></div>
+
+<script>
+function progress(item, correct){ if(!window.LearnProgress) return; if(correct===undefined) window.LearnProgress.markSeen('spanish',item); else window.LearnProgress.recordAttempt('spanish',item,correct); }
+
+const SCENES = [
+  { scene:"Someone walks up to your table looking unsure where to start.", opts:[
+      { es:"¿En qué puedo ayudarle?", en:"How can I help you?", correct:true, item:"en_que_ayudar", why:"Open, respectful, and puts the next move on them \u2014 the right opener when you don't know their need yet." },
+      { es:"¿Necesita información sobre anticoncepción?", en:"Do you need information on contraception?", correct:false, why:"Too specific too soon \u2014 you don't know yet what they actually need; let them lead." },
+      { es:"Tenemos recursos para usted.", en:"We have resources for you.", correct:false, why:"Jumps straight to an offer before you've asked what they're looking for." } ] },
+  { scene:"They say they need information but seem unsure what's available.", opts:[
+      { es:"Tenemos información sobre salud reproductiva y apoyo comunitario.", en:"We have information on reproductive health and community support.", correct:true, item:"tenemos_info", why:"Names the actual categories you offer \u2014 gives them something concrete to respond to." },
+      { es:"¿Cómo se llama?", en:"What's your name?", correct:false, why:"Fine eventually, but not the response to \"I need information\" \u2014 answer the need first." },
+      { es:"Está cerrado.", en:"It's closed.", correct:false, why:"Wrong phrase entirely for someone actively asking for help." } ] },
+  { scene:"They ask if something is confidential.", opts:[
+      { es:"Sí, todo es confidencial.", en:"Yes, everything is confidential.", correct:true, item:"es_confidencial", why:"Direct, reassuring answer to the exact question asked." },
+      { es:"No sé.", en:"I don't know.", correct:false, why:"This is a question you should always be able to answer plainly \u2014 confidentiality is core to outreach trust." },
+      { es:"Depende del día.", en:"It depends on the day.", correct:false, why:"Confidentiality shouldn't be conditional or vague \u2014 this response would undermine trust." } ] },
+  { scene:"They're ready to take materials and leave.", opts:[
+      { es:"Aquí tiene. Si necesita algo más, estamos aquí.", en:"Here you go. If you need anything else, we're here.", correct:true, item:"aqui_tiene_mas", why:"Hands off the materials and leaves the door open \u2014 the natural, respectful close." },
+      { es:"¿Puede repetir, por favor?", en:"Can you repeat that, please?", correct:false, why:"That's a clarification phrase \u2014 doesn't fit a closing moment where nothing was unclear." },
+      { es:"¿Cómo está usted?", en:"How are you?", correct:false, why:"A greeting at the end of an interaction is out of place \u2014 this is a close, not an opener." } ] }
+];
+
+let i = 0;
+function render(){
+  const quiz = document.getElementById('quiz');
+  const total = SCENES.length;
+  const prog = document.getElementById('progress');
+  prog.innerHTML = '';
+  for (let k=0;k<total;k++){ const d=document.createElement('div'); d.className='dot'+(k<i?' done':''); prog.appendChild(d); }
+
+  if (i >= total){
+    quiz.innerHTML = `<div class="panel active"><p class="scene">A full outreach-table interaction: open, inform, reassure on confidentiality, and close well. This is the set you'll use most at an actual event.</p></div>`;
+    return;
+  }
+  const s = SCENES[i];
+  const opts = s.opts.map((o,oi) => `<div class="tap-card" data-i="${oi}" onclick="pick(${oi})">${o.es}<br><span style="font-size:13px;color:#6B6570;">${o.en}</span></div>`).join('');
+  quiz.innerHTML = `<div class="panel active">
+    <div class="scene">${s.scene}</div>
+    <div class="tap-row" id="tapRow">${opts}</div>
+    <div id="result"></div>
+    <div class="why" id="whyBox"></div>
+    <button id="continueBtn" style="display:none" onclick="advance()">Continue →</button>
+  </div>`;
+}
+function pick(oi){
+  const s = SCENES[i];
+  const o = s.opts[oi];
+  document.querySelectorAll('.tap-card').forEach(c=>c.onclick=null);
+  document.querySelector(`.tap-card[data-i="${oi}"]`).classList.add(o.correct?'correct':'wrong');
+  document.getElementById('result').textContent = o.correct ? "That fits the moment." : "Not the right fit for this moment.";
+  const why = document.getElementById('whyBox');
+  why.textContent = o.why;
+  why.classList.add('show');
+  progress(o.item || 'outreach_check', o.correct);
+  if (o.correct){
+    document.getElementById('continueBtn').style.display = 'inline-block';
+  } else {
+    setTimeout(() => {
+      document.querySelectorAll('.tap-card').forEach((c,ci) => { c.onclick = () => pick(ci); c.classList.remove('wrong'); });
+      document.getElementById('result').textContent = '';
+      why.classList.remove('show');
+    }, 2000);
+  }
+}
+function advance(){ i++; render(); }
+render();
+</script>
+</body>
+</html>
