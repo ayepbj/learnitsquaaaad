@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Silent Round — ASL Lesson 1</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    background: #FAF6EF;
+    font-family: -apple-system, 'Segoe UI', Verdana, sans-serif;
+    color: #2A2630;
+    margin: 0; padding: 24px;
+    max-width: 680px; margin: 0 auto;
+    line-height: 1.5;
+  }
+  h1 { font-size: 26px; color: #5B3E96; margin-bottom: 4px; }
+  .sub { color: #6B6570; font-size: 16px; margin-bottom: 28px; }
+  .panel {
+    background: #FFFFFF; border: 3px solid #D9CCF2; border-radius: 18px;
+    padding: 20px; margin-bottom: 20px; display: none;
+  }
+  .panel.active { display: block; }
+  .char { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .avatar { width: 56px; height: 56px; border-radius: 50%; background: #7C5CBF; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink:0; }
+  .say { font-size: 20px; font-weight: 600; }
+  .video-card {
+    background: #F3EEFC; border-radius: 14px; padding: 16px; margin: 12px 0;
+  }
+  .video-card a {
+    display: inline-block; background: #5B3E96; color: white; text-decoration: none;
+    padding: 12px 20px; border-radius: 999px; font-size: 17px; font-weight: 600; margin-top: 8px;
+  }
+  .video-title { font-size: 19px; font-weight: 700; color: #2A2630; }
+  .video-note { font-size: 15px; color: #6B6570; margin-top: 4px; }
+  button { background: #7C5CBF; color: white; border: none; border-radius: 999px; padding: 14px 26px; font-size: 18px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+  .progress { display: flex; gap: 8px; margin-bottom: 20px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: #E3DAF4; }
+  .dot.done { background: #7C5CBF; }
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .match-card {
+    background: white; border: 3px solid #D9CCF2; border-radius: 14px;
+    padding: 16px; font-size: 18px; text-align: left; cursor: pointer;
+  }
+  .match-card.selected { border-color: #7C5CBF; background: #F3EEFC; }
+  .match-card.correct { border-color: #4CAF8E; background: #EAF8F2; }
+  .match-card.wrong { border-color: #D97777; background: #FBEAEA; }
+  #result { font-size: 18px; margin-top: 10px; min-height: 24px; }
+</style>
+</head>
+<body>
+
+<h1>The Silent Round</h1>
+<div class="sub">ASL Lesson 1 — Fingerspelling your name + saying hi</div>
+<div class="progress" id="progress"></div>
+
+<div class="panel active" data-step="0">
+  <div class="char"><div class="avatar">🟣</div><div class="say">No talking this round. Watch, then copy.</div></div>
+  <p style="font-size:18px;">Mira's rule for today: no sound allowed. ASL isn't drawn out here — it's real signers, moving. Watch the videos below with sound off (or on, doesn't matter — it's visual).</p>
+  <button onclick="next()">Start watching →</button>
+</div>
+
+<div class="panel" data-step="1">
+  <div class="char"><div class="avatar">🟣</div><div class="say">First: the alphabet.</div></div>
+  <div class="video-card">
+    <div class="video-title">ASL Alphabet (fingerspelling)</div>
+    <div class="video-note">Lifeprint — Dr. Bill Vicars, widely used ASL reference channel</div>
+    <a href="https://www.youtube.com/results?search_query=lifeprint+ASL+alphabet" target="_blank" rel="noopener">Watch on YouTube →</a>
+  </div>
+  <p style="font-size:17px;">Practice spelling your own name with your hands while you watch. No pressure to get it perfect first try.</p>
+  <button onclick="next()">Next →</button>
+</div>
+
+<div class="panel" data-step="2">
+  <div class="char"><div class="avatar">🟣</div><div class="say">Now: how to say hi.</div></div>
+  <div class="video-card">
+    <div class="video-title">Common ASL Greetings</div>
+    <div class="video-note">Search: "ASL greetings hello my name is" — look for Lifeprint or a Deaf-led channel (Rikki Poynter, ASL That)</div>
+    <a href="https://www.youtube.com/results?search_query=ASL+greetings+hello+my+name+is" target="_blank" rel="noopener">Watch on YouTube →</a>
+  </div>
+  <button onclick="next()">Next →</button>
+</div>
+
+<div class="panel" data-step="3">
+  <div class="char"><div class="avatar">🟣</div><div class="say">Match the sign idea to what it means. Tap two cards.</div></div>
+  <div class="match-grid" id="grid"></div>
+  <div id="result"></div>
+  <button onclick="next()" id="doneBtn" style="display:none">Finish lesson →</button>
+</div>
+
+<div class="panel" data-step="4">
+  <div class="char"><div class="avatar">🟣</div><div class="say">Theo tried to talk through the whole thing. Didn't work. That's the point.</div></div>
+  <p style="font-size:18px;">You've got the alphabet and a greeting — enough to fingerspell your name and say hi without a sound.</p>
+  <p style="font-size:15px; color:#6B6570;">Next lesson: asking someone's name back, signed.</p>
+</div>
+
+<script src="../../shared/progress.js"></script>
+<script>
+let step = 0;
+const total = 5;
+// pair ids map to items: 1 -> asl:greeting-hello, 2 -> asl:greeting-myname
+const pairs = [
+  {id:1, text:"Wave, palm out, near shoulder"},
+  {id:1, text:"= HELLO"},
+  {id:2, text:"Point to self, then spell name"},
+  {id:2, text:"= MY NAME IS ___"},
+];
+const itemByPairId = {1: 'greeting-hello', 2: 'greeting-myname'};
+let selected = null;
+let solvedPairs = new Set();
+
+function render(){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelector(`.panel[data-step="${step}"]`).classList.add('active');
+  const prog = document.getElementById('progress');
+  prog.innerHTML = '';
+  for (let i=0;i<total;i++){
+    const d = document.createElement('div');
+    d.className = 'dot' + (i<=step?' done':'');
+    prog.appendChild(d);
+  }
+}
+function next(){
+  if (step === 1) {
+    LearnProgress.markSeen('asl', 'alphabet');
+  }
+  step = Math.min(step+1, total-1);
+  render();
+  if (step===3) setupMatch();
+}
+function setupMatch(){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  const shuffled = [...pairs].sort(()=>Math.random()-0.5);
+  shuffled.forEach((p, idx)=>{
+    const c = document.createElement('div');
+    c.className = 'match-card';
+    c.textContent = p.text;
+    c.dataset.id = p.id;
+    c.dataset.idx = idx;
+    c.onclick = ()=>select(c, p.id);
+    grid.appendChild(c);
+  });
+}
+function select(card, id){
+  if (card.classList.contains('correct')) return;
+  if (!selected){
+    selected = card;
+    card.classList.add('selected');
+    return;
+  }
+  if (selected === card) { selected.classList.remove('selected'); selected = null; return; }
+  if (selected.dataset.id === card.dataset.id){
+    selected.classList.add('correct'); selected.classList.remove('selected');
+    card.classList.add('correct');
+    selected = null;
+    solvedPairs.add(id);
+    LearnProgress.recordAttempt('asl', itemByPairId[id], true);
+    if (solvedPairs.size === pairs.length/2){
+      document.getElementById('result').textContent = "All matched. Solid first round.";
+      document.getElementById('doneBtn').style.display='inline-block';
+    }
+  } else {
+    // A miss touches both items involved in the guess.
+    LearnProgress.recordAttempt('asl', itemByPairId[selected.dataset.id], false);
+    LearnProgress.recordAttempt('asl', itemByPairId[card.dataset.id], false);
+    card.classList.add('wrong');
+    setTimeout(()=>{ card.classList.remove('wrong'); selected.classList.remove('selected'); selected=null; }, 600);
+  }
+}
+render();
+</script>
+</body>
+</html>

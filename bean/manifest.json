@@ -1,0 +1,26 @@
+{
+  "learner": "bean",
+  "pages": [
+    {
+      "title": "Mira's First Day",
+      "subject": "spanish",
+      "style": "reading",
+      "file": "lessons/spanish-greetings-1.html",
+      "items": ["spanish:hola", "spanish:que-onda", "spanish:me-llamo", "spanish:y-tu"]
+    },
+    {
+      "title": "Theo's Challenge",
+      "subject": "coding",
+      "style": "hands-on",
+      "file": "lessons/coding-sequencing-1.html",
+      "items": ["coding:sequencing-pb"]
+    },
+    {
+      "title": "The Silent Round",
+      "subject": "asl",
+      "style": "video-and-match",
+      "file": "lessons/asl-alphabet-fingerspelling-1.html",
+      "items": ["asl:alphabet", "asl:greeting-hello", "asl:greeting-myname"]
+    }
+  ]
+}

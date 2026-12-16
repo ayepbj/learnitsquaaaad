@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mira's First Day — Spanish Lesson 1</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    background: #FAF6EF;
+    font-family: -apple-system, 'Segoe UI', Verdana, sans-serif;
+    color: #2A2630;
+    margin: 0;
+    padding: 24px;
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+  h1 {
+    font-size: 26px;
+    color: #5B3E96;
+    text-align: left;
+    margin-bottom: 4px;
+  }
+  .sub { color: #6B6570; font-size: 16px; margin-bottom: 28px; }
+  .panel {
+    background: #FFFFFF;
+    border: 3px solid #D9CCF2;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: none;
+  }
+  .panel.active { display: block; }
+  .mira {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .avatar {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: #7C5CBF;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+  }
+  .say {
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .phrase-card {
+    background: #F3EEFC;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 12px 0;
+    font-size: 22px;
+  }
+  .es { color: #5B3E96; font-weight: 700; }
+  .say-it { color: #6B6570; font-size: 16px; margin-top: 4px; }
+  .en { color: #2A2630; font-size: 16px; margin-top: 6px; }
+  button {
+    background: #7C5CBF;
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 14px 26px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  button.ghost {
+    background: white;
+    color: #7C5CBF;
+    border: 3px solid #7C5CBF;
+  }
+  .progress {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: #E3DAF4;
+  }
+  .dot.done { background: #7C5CBF; }
+  .tap-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .tap-card {
+    background: white;
+    border: 3px solid #D9CCF2;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 20px;
+    cursor: pointer;
+    min-width: 120px;
+    text-align: left;
+  }
+  .tap-card.correct { border-color: #4CAF8E; background: #EAF8F2; }
+  .tap-card.wrong { border-color: #D97777; background: #FBEAEA; }
+  #result { font-size: 18px; margin-top: 10px; min-height: 24px; }
+</style>
+</head>
+<body>
+
+<h1>Mira's First Day</h1>
+<div class="sub">Spanish Lesson 1 — Saying hi to classmates</div>
+
+<div class="progress" id="progress"></div>
+
+<div class="panel active" data-step="0">
+  <div class="mira">
+    <div class="avatar">🟣</div>
+    <div class="say">New school. New notebook. Same me.</div>
+  </div>
+  <p style="font-size:18px;">Mira's starting Spanish class — her plan is to actually talk to people this time, not just draw them in the margins. First step: say hi.</p>
+  <button onclick="next()">Let's go →</button>
+</div>
+
+<div class="panel" data-step="1">
+  <div class="mira"><div class="avatar">🟣</div><div class="say">Say this first.</div></div>
+  <div class="phrase-card">
+    <div class="es">¡Hola!</div>
+    <div class="say-it">sounds like: OH-lah</div>
+    <div class="en">Hi!</div>
+  </div>
+  <div class="phrase-card">
+    <div class="es">¿Qué onda?</div>
+    <div class="say-it">sounds like: keh OHN-dah</div>
+    <div class="en">What's up? (casual, used a lot in Mexico)</div>
+  </div>
+  <button onclick="next()">Next →</button>
+</div>
+
+<div class="panel" data-step="2">
+  <div class="mira"><div class="avatar">🟣</div><div class="say">Now give your name.</div></div>
+  <div class="phrase-card">
+    <div class="es">Me llamo Mira.</div>
+    <div class="say-it">sounds like: meh YAH-moh MEE-rah</div>
+    <div class="en">My name is Mira.</div>
+  </div>
+  <div class="phrase-card">
+    <div class="es">¿Y tú?</div>
+    <div class="say-it">sounds like: ee TOO</div>
+    <div class="en">And you?</div>
+  </div>
+  <button onclick="next()">Next →</button>
+</div>
+
+<div class="panel" data-step="3">
+  <div class="mira"><div class="avatar">🟣</div><div class="say">Theo just walked in. Tap what you'd say.</div></div>
+  <p style="font-size:17px;">Pick the phrase that means <b>"What's up?"</b></p>
+  <div class="tap-row">
+    <div class="tap-card" onclick="pick(this,false)">Me llamo Mira.</div>
+    <div class="tap-card" onclick="pick(this,true)">¿Qué onda?</div>
+    <div class="tap-card" onclick="pick(this,false)">¿Y tú?</div>
+  </div>
+  <div id="result"></div>
+  <button class="ghost" onclick="reset()" style="display:none" id="retryBtn">Try again</button>
+  <button onclick="next()" style="display:none" id="doneBtn">Finish lesson →</button>
+</div>
+
+<div class="panel" data-step="4">
+  <div class="mira"><div class="avatar">🟣</div><div class="say">Nailed it. Drama averted. For now.</div></div>
+  <p style="font-size:18px;">You can now say hi, ask what's up, and introduce yourself in Spanish. That's a full conversation opener — use it on someone this week if you can.</p>
+  <p style="font-size:15px; color:#6B6570;">Next lesson: asking someone's name back + saying where you're from.</p>
+</div>
+
+<script src="../../shared/progress.js"></script>
+<script>
+let step = 0;
+const total = 5;
+function render() {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelector(`.panel[data-step="${step}"]`).classList.add('active');
+  const prog = document.getElementById('progress');
+  prog.innerHTML = '';
+  for (let i=0;i<total;i++){
+    const d = document.createElement('div');
+    d.className = 'dot' + (i<=step ? ' done':'');
+    prog.appendChild(d);
+  }
+}
+function next(){
+  // Mark the phrase cards just read as seen before advancing.
+  if (step === 1) {
+    LearnProgress.markSeen('spanish', 'hola');
+    // que-onda is quizzed later, not marked seen here
+  }
+  if (step === 2) {
+    LearnProgress.markSeen('spanish', 'me-llamo');
+    LearnProgress.markSeen('spanish', 'y-tu');
+  }
+  step = Math.min(step+1, total-1);
+  render();
+}
+function pick(el, correct){
+  document.querySelectorAll('.tap-card').forEach(c=>c.onclick=null);
+  const result = document.getElementById('result');
+  LearnProgress.recordAttempt('spanish', 'que-onda', correct);
+  if (correct){
+    el.classList.add('correct');
+    result.textContent = "¡Correcto! Mira's officially fluent in casual.";
+    document.getElementById('doneBtn').style.display='inline-block';
+  } else {
+    el.classList.add('wrong');
+    result.textContent = "Not quite — that one means something else.";
+    document.getElementById('retryBtn').style.display='inline-block';
+  }
+}
+function reset(){
+  document.querySelectorAll('.tap-card').forEach(c=>{c.classList.remove('wrong','correct');});
+  document.getElementById('result').textContent='';
+  document.getElementById('retryBtn').style.display='none';
+  const row = document.querySelector('.tap-row');
+  row.innerHTML = `
+    <div class="tap-card" onclick="pick(this,false)">Me llamo Mira.</div>
+    <div class="tap-card" onclick="pick(this,true)">¿Qué onda?</div>
+    <div class="tap-card" onclick="pick(this,false)">¿Y tú?</div>`;
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your Lessons</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    background: #FAF6EF;
+    font-family: -apple-system, 'Segoe UI', Verdana, sans-serif;
+    color: #2A2630;
+    margin: 0;
+    padding: 24px;
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+  h1 {
+    font-size: 28px;
+    color: #5B3E96;
+    text-align: left;
+    margin-bottom: 24px;
+  }
+  .tile {
+    display: block;
+    background: #FFFFFF;
+    border: 3px solid #D9CCF2;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 16px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .tile-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #2A2630;
+  }
+  .tile-sub {
+    font-size: 15px;
+    color: #6B6570;
+    margin-top: 2px;
+  }
+  .tile-progress {
+    font-size: 17px;
+    margin-top: 12px;
+    color: #5B3E96;
+    font-weight: 600;
+  }
+  .tile-next {
+    font-size: 15px;
+    margin-top: 4px;
+    color: #6B6570;
+  }
+  #copyBtn {
+    background: #7C5CBF;
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 14px 26px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+  }
+  #copyNote {
+    font-size: 15px;
+    color: #6B6570;
+    margin-top: 10px;
+    min-height: 20px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Your Lessons</h1>
+<div id="tiles"></div>
+<button id="copyBtn">Copy my progress</button>
+<div id="copyNote"></div>
+
+<script src="../shared/progress.js"></script>
+<script>
+function subjectLabel(subject) {
+  return subject.charAt(0).toUpperCase() + subject.slice(1);
+}
+
+async function init() {
+  const learner = LearnProgress.getLearnerCode();
+  const manifest = await LearnProgress.loadManifest();
+  const tiles = document.getElementById('tiles');
+  tiles.innerHTML = '';
+
+  manifest.pages.forEach((page) => {
+    const states = page.items.map((itemId) => {
+      const [subject, name] = itemId.split(':');
+      return LearnProgress.getItem(learner, subject, name).state;
+    });
+    const confident = states.filter((s) => s === 'Confident').length;
+
+    let nextIdx = states.findIndex((s) => s !== 'Confident');
+    if (nextIdx === -1) nextIdx = 0;
+    const nextName = page.items[nextIdx].split(':')[1].replace(/-/g, ' ');
+
+    const tile = document.createElement('a');
+    tile.href = page.file;
+    tile.className = 'tile';
+    tile.innerHTML = `
+      <div class="tile-title">${page.title}</div>
+      <div class="tile-sub">${subjectLabel(page.subject)} &middot; ${page.style}</div>
+      <div class="tile-progress">${confident} / ${states.length} confident</div>
+      <div class="tile-next">Suggested next: ${nextName}</div>
+    `;
+    tiles.appendChild(tile);
+  });
+}
+
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const learner = LearnProgress.getLearnerCode();
+  const manifest = await LearnProgress.loadManifest();
+  const bySubject = LearnProgress.summarize(manifest, learner);
+
+  let text = '';
+  Object.keys(bySubject).forEach((subject) => {
+    const s = bySubject[subject];
+    text += `${subjectLabel(subject)}: ${s.confident} confident, ${s.practicing} practicing, ${s.newCount} new\n`;
+  });
+  text = text.trim();
+
+  const note = document.getElementById('copyNote');
+  try {
+    await navigator.clipboard.writeText(text);
+    note.textContent = 'Copied.';
+  } catch (e) {
+    note.textContent = text;
+  }
+});
+
+init();
+</script>
+</body>
+</html>
